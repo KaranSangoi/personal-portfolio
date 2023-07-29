@@ -71,9 +71,6 @@ export default function Features() {
         <ContentBottom>
           <SectionTitle>Are you ready to transform your coaching business?</SectionTitle>
         </ContentBottom>
-        {/* <Description>What happens, when you get tired of spending hours each week on above tasks?</Description>
-            <Description>What happens, to your freedom, for which you left your 9-5?</Description>
-            <Description>So, Stop Being Traditional Coach, And Be A Advanced Digital Coach Instead</Description> */}
         <NextLink href="https://calendly.com/imkaransangoi/freewebsitecall" passHref>
           <Button>
             Book a Free Call Now <span>&rarr;</span>

@@ -1,5 +1,4 @@
 import NextLink from 'next/link';
-import { FacebookIcon, LinkedinIcon, TwitterIcon, InstapaperIcon } from 'react-share';
 import { SocialIcon } from 'react-social-icons';
 import styled from 'styled-components';
 import Container from 'components/Container';
@@ -19,15 +18,6 @@ const footerItems: FooterItems = [
       { title: 'Features', href: '/features' },
     ],
   },
-  // {
-  //   title: 'Product',
-  //   items: [
-
-  //     { title: 'Something', href: '/something' },
-  //     { title: 'Something else', href: '/something-else' },
-  //     { title: 'And something else', href: '/and-something-else' },
-  //   ],
-  // },
   {
     title: 'Knowledge',
     items: [
@@ -37,15 +27,6 @@ const footerItems: FooterItems = [
       //{ title: 'Help Center', href: '/help-center' },
     ],
   },
-  // {
-  //   title: 'Something',
-  //   items: [
-  //     { title: 'Features2', href: '/features2' },
-  //     { title: 'Something2', href: '/something2' },
-  //     { title: 'Something else2', href: '/something-else2' },
-  //     { title: 'And something else2', href: '/and-something-else2' },
-  //   ],
-  // },
 ];
 
 export default function Footer() {

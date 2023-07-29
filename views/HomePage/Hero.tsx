@@ -3,8 +3,6 @@ import styled from 'styled-components';
 import Button from 'components/Button';
 import ButtonGroup from 'components/ButtonGroup';
 import Container from 'components/Container';
-import HeroIllustration from 'components/HeroIllustation';
-import OverTitle from 'components/OverTitle';
 import { useNewsletterModalContext } from 'contexts/newsletter-modal.context';
 import { media } from 'utils/media';
 
@@ -69,25 +67,6 @@ const CustomButtonGroup = styled(ButtonGroup)`
   flex-direction: column;
 `;
 
-const ImageContainer = styled.div`
-  display: flex;
-  flex: 1;
-  justify-content: flex-end;
-  align-items: flex-start;
-
-  svg {
-    max-width: 45rem;
-  }
-
-  ${media('<=desktop')} {
-    margin-top: 2rem;
-    justify-content: center;
-    svg {
-      max-width: 80%;
-    }
-  }
-`;
-
 const Description = styled.p`
   font-size: 2.5rem;
   line-height: 1.6;
@@ -97,10 +76,6 @@ const Description = styled.p`
   ${media('<=tablet')} {
     font-size: 1.8rem;
   }
-`;
-
-const CustomOverTitle = styled(OverTitle)`
-  margin-bottom: 2rem;
 `;
 
 const Heading = styled.h1`

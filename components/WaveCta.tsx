@@ -63,11 +63,6 @@ const Title = styled(SectionTitle)`
   margin-bottom: 2rem;
 `;
 
-const OutlinedButton = styled(Button)`
-  border: 1px solid rgb(var(--textSecondary));
-  color: rgb(var(--textSecondary));
-`;
-
 const CustomButtonGroup = styled(ButtonGroup)`
   justify-content: center;
 `;
