@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import NextLink from 'next/link';
+import Button from 'components/Button';
 import styled from 'styled-components';
 import { A11y } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -18,7 +20,7 @@ export default function ScrollableBlogPosts({ posts }: ScrollableBlogPostsProps)
   const [hasMounted, setHasMounted] = useState(false);
   const { ref, width = 1 } = useResizeObserver<HTMLDivElement>();
 
-  const oneItemWidth = 350;
+  const oneItemWidth = 340;
   const noOfItems = width / oneItemWidth;
 
   useEffect(() => {
@@ -27,29 +29,36 @@ export default function ScrollableBlogPosts({ posts }: ScrollableBlogPostsProps)
 
   return (
     <Section>
-      <Container>
-        <Content>
-          <OverTitle>features</OverTitle>
-          <SectionTitle>What are you signing in for?</SectionTitle>
-        </Content>
-      </Container>
+      <ContentWrapper>
+        <Container>
+          <Content>
+            <OverTitle>Embrace the Digital Leap</OverTitle>
+            <SectionTitle>Explore How Technology and Automation Can Transform Your Online Business</SectionTitle>
+          </Content>
+        </Container>
 
-      <SwiperContainer ref={ref}>
-        {hasMounted && (
-          <Swiper modules={[A11y]} slidesPerView={noOfItems} spaceBetween={10} loop>
-            {posts.map((singlePost, idx) => (
-              <SwiperSlide key={singlePost.meta.title}>
-                <ArticleCard
-                  title={singlePost.meta.title}
-                  description={singlePost.meta.description}
-                  imageUrl={singlePost.meta.imageUrl}
-                  slug={singlePost.slug}
-                />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        )}
-      </SwiperContainer>
+        <SwiperContainer ref={ref}>
+          {hasMounted && (
+            <Swiper modules={[A11y]} slidesPerView={noOfItems} spaceBetween={12} loop>
+              {posts.map((singlePost, idx) => (
+                <SwiperSlide key={singlePost.meta.title}>
+                  <ArticleCard
+                    title={singlePost.meta.title}
+                    description={singlePost.meta.description}
+                    imageUrl={singlePost.meta.imageUrl}
+                    slug={singlePost.slug}
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          )}
+        </SwiperContainer>
+        <NextLink href="/blog" passHref>
+          <Button transparent style={{ color: '#FFF' }}>
+            Read More Blogs <span>&rarr;</span>
+          </Button>
+        </NextLink>
+      </ContentWrapper>
     </Section>
   );
 }
@@ -62,26 +71,41 @@ const Content = styled.div`
   align-items: center;
 
   & > *:last-child {
-    margin-top: 1rem;
+    margin-top: 5rem;
+    color: rgb(var(--textSecondary));
+  }
+  & > *:first-child {
+    color: rgb(var(--primary));
+  }
+`;
+
+const ContentWrapper = styled(Container)`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 1100px;
+  padding: 0;
+
+  a {
+    margin-top: 3rem;
   }
 `;
 
 const Section = styled.section`
   display: flex;
   flex-direction: column;
+  align-items: center;
   & > *:not(:first-child) {
-    margin-top: 1rem;
+    margin-top: 5rem;
   }
+  background-color: #1d3657;
 `;
 
 const SwiperContainer = styled(Container)`
   max-width: 250em;
   height: 46rem;
-
-  & > *:first-child {
-    margin-top: 4rem;
-  }
-
+  margin-bottom: 2rem;
   ${media('<=largeDesktop')} {
     max-width: 100%;
     padding: 0;

@@ -15,16 +15,19 @@ export default function Hero() {
     <HeroWrapper>
       <Contents>
         <Heading>
-          Hey Coaches, <br /> Time to 2X!
+          Hey Coaches, <br /> Ready to 2X Your Impact?
         </Heading>
-        <Description>I help coaches like you 2X your conversion rate and help you decrease your times spent on DM's by 2X</Description>
+        <Description>
+          I help coaches like you maximize your time, serve more clients, and grow your influence without the stress.
+        </Description>
         <CustomButtonGroup>
-          <Button onClick={() => setIsModalOpened(true)}>
-            Yes, I want to 2X! <span>&rarr;</span>
+          <Button href="https://calendly.com/imkaransangoi/freewebsitecall">
+            Yes, I want to 2X my Coaching Impact! <span>&rarr;</span>
           </Button>
-          <NextLink href="#whitepaper" passHref>
-            <Button transparent>
-              Features <span>&rarr;</span>
+          <br />
+          <NextLink href="#readalong" passHref>
+            <Button transparent style={{ color: '#fff' }}>
+              Or, First I want to know more <span>&rarr;</span>
             </Button>
           </NextLink>
         </CustomButtonGroup>
@@ -36,7 +39,6 @@ export default function Hero() {
 const HeroWrapper = styled(Container)`
   display: flex;
   justify-content: center;
-  background-color: #011c27;
 
   ${media('<=desktop')} {
     padding-top: 1rem;
@@ -47,7 +49,7 @@ const HeroWrapper = styled(Container)`
 
 const Contents = styled.div`
   flex: 1;
-  max-width: 80rem;
+  max-width: 120rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -57,13 +59,14 @@ const Contents = styled.div`
   ${media('<=desktop')} {
     max-width: 100%;
   }
-  ${media('<=phone')} {
-    padding: 5rem;
+  ${media('<=tablet')} {
+    padding: 3rem;
   }
 `;
 
 const CustomButtonGroup = styled(ButtonGroup)`
   margin-top: 4rem;
+  flex-direction: column;
 `;
 
 const ImageContainer = styled.div`
@@ -86,12 +89,13 @@ const ImageContainer = styled.div`
 `;
 
 const Description = styled.p`
-  font-size: 1.8rem;
+  font-size: 2.5rem;
   line-height: 1.6;
   text-align: center;
+  max-width: 70rem;
 
-  ${media('<=desktop')} {
-    font-size: 1.5rem;
+  ${media('<=tablet')} {
+    font-size: 1.8rem;
   }
 `;
 

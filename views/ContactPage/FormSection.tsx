@@ -117,6 +117,9 @@ const InputStack = styled.div`
   & > *:not(:first-child) {
     margin-top: 0.5rem;
   }
+  ${media('<=tablet')} {
+    width: 100%;
+  }
 `;
 
 const ErrorMessage = styled.p`

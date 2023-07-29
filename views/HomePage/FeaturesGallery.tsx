@@ -145,7 +145,7 @@ const FeaturesGalleryWrapper = styled(Container)`
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  background-color: #011c27;
+  background-color: #1d3657;
   padding-bottom: 10rem !important;
 `;
 
@@ -177,7 +177,7 @@ const Content = styled.div`
   color: white;
 
   & > *:first-child {
-    color: rgb(var(--secondary));
+    color: rgb(var(--primary));
   }
 `;
 

@@ -43,6 +43,7 @@ const Content = styled(Container)`
   padding: 0;
   & > *:first-child {
     margin-bottom: 4rem;
+    color: rgb(var(--primary));
   }
 `;
 
@@ -80,7 +81,7 @@ const IndiStatWrapper = styled.div`
   }
 
   h1 {
-    color: rgb(var(--secondary));
+    color: rgb(var(--primary));
     font-weight: 700;
     padding-bottom: 1rem;
   }

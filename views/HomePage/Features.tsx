@@ -1,8 +1,8 @@
 import NextLink from 'next/link';
-import React, { useState } from 'react';
+import React from 'react';
 import styled from 'styled-components';
 import AutofitGrid from 'components/AutofitGrid';
-import BasicCard from 'components/BasicCard';
+import BasicSection from 'components/BasicSection';
 import Button from 'components/Button';
 import Container from 'components/Container';
 import OverTitle from 'components/OverTitle';
@@ -11,137 +11,87 @@ import { media } from 'utils/media';
 
 const FEATURES = [
   {
-    imageUrl: '/grid-icons/asset-1.svg',
-    title: 'Content Marketing',
-    description: `Continuous Posts and Stories are needed <br/> When you grow busy, it can sometimes slip of your mind to sell it via posts/stories! <br/> What happens then?`,
+    imageUrl: '/freedom.svg',
+    title: 'Reclaim Your Freedom',
+    description: (
+      <p>
+        Is manually tracking down leads from DMs and comments exhausting you? <br />I will help you elevate your online presence and
+        multiply your leads, all while ensuring that you maintain control over your brand narrative. <br />
+        With this shift, you can find more time for coaching, creating transformative experiences for your clients.
+      </p>
+    ),
     solution: `I Help you with ChatGPT to find content which helps you with time saving and setup Blog in website which helps in seo to get you more clients`,
   },
   {
-    imageUrl: '/grid-icons/asset-2.svg',
-    title: 'Lead Gen & Nurturing',
-    description: `Continuous cold DM's and relationship is needed! <br/>
-      Keeping track of all interactions in a spreadsheet or other tool.<br/>
-      And, when number of leads grow<br/>
-      What happens then?`,
+    imageUrl: '/Email.svg',
+    title: 'Serve More, Work Less',
+    description: (
+      <p>
+        Are you stretched thin nurturing every single lead individually? <br /> I will help you create systems that nurture leads for you,
+        automatically. These systems will not only save your time but also ensure that only the most suitable leads reach you. <br />
+        This way, you can serve more clients without extending your work hours.
+      </p>
+    ),
     solution: `A website with email automation capabilities can help you capture leads and automate your follow-up process, allowing you to save time and focus on coaching.`,
   },
   {
-    imageUrl: '/grid-icons/asset-3.svg',
-    title: 'Calls & Sales',
-    description: `Continuous discovery call & sales call booking is needed <br/>
-      When client's cant make it to call, you need to reschedule everything! <br/>
-      But when you grow busy <br/>
-      What happens then?`,
+    imageUrl: '/success.svg',
+    title: 'Your Success, Amplified',
+    description: (
+      <p>
+        Want to stand out in the crowded market and enjoy the journey more than ever? <br /> I will help you craft strategies that boost
+        your conversion rates and make your success stand out. <br />
+        By partnering with me, you gain more than just solutions - you gain the freedom and resources to unlock your true potential as a
+        coach.
+      </p>
+    ),
     solution: ` A website with a scheduling tool can help you streamline the booking process and save time. By allowing clients to book coaching sessions directly through your website, you can eliminate the need for back-and-forth DMs`,
-  },
-  {
-    imageUrl: '/grid-icons/asset-4.svg',
-    title: 'Follow-ups',
-    description: `Continuous follow-ups related to calls, payments-reminders are needed <br/>
-      Many times additional support is needed too! <br/>
-      You do these follow-ups manually, but if you miss them <br/>
-      What happens then?`,
-    solution: `A website with FAQs, feedback form, support form and related articles can save your personal time, which you evne cant think of!`,
-  },
-  {
-    imageUrl: '/grid-icons/asset-5.svg',
-    title: 'Business Admin Tasks',
-    description: `Continuous track of payments, onboarding and resource management is needed <br/>
-      Sharing of payment updates and resources needs to be done manually <br/>
-      Incase, you share a old resource or miss payments <br/>
-      What happens then?`,
-    solution: `Integrating a payment gateway into your website, you can easily accept online payments from clients and avoid the need for manual invoicing or payment collection.`,
-  },
-  {
-    imageUrl: '/grid-icons/asset-6.svg',
-    title: 'Coaching Sessions',
-    description: `Continuous 1-1 bookings, whatsapp communications, progress tracking is needed <br/>
-      Progress tracking and then getting back to client can be tedious when manual<br/>
-      As, client-base grows, whatsapp groups and chats grow making it messy<br/>
-      What happens then?`,
-    solution: `An LMS website can serve as a centralized platform for all of your clients' progress and learning materials. By uploading resources such as videos, PDFs, and other materials to your LMS, you can ensure that clients have access to all the information they need in one place, making it easier for them to keep track of their progress.`,
   },
 ];
 
 export default function Features() {
-  const [showSolution, setShowSolution] = useState(false);
-
-  const handleClick = () => {
-    setShowSolution(true);
-  };
-
   return (
-    <>
-      {!showSolution ? (
-        <FeaturesWrapper>
-          <ContentWrapper>
-            <Content>
-              <OverTitle>Right now You Are Traditional Coach</OverTitle>
-              <SectionTitle>Focusing on tasks rather than scaling!</SectionTitle>
-              <Description>
-                Now when you are ready to TRANSFORM and SCALE, <br /> You are constantly juggling between multiple tasks-
-              </Description>
-            </Content>
-            <CustomAutofitGrid>
-              {FEATURES.map((singleFeature, idx) => (
-                <BasicCard key={singleFeature.title} {...singleFeature} showSolution={showSolution} />
-              ))}
-            </CustomAutofitGrid>
-            <Description>What happens, when you get tired of spending hours each week on above tasks?</Description>
+    <FeaturesWrapper id="features">
+      <ContentWrapper>
+        <Content>
+          <OverTitle>The Path to Your Dream Coaching Business</OverTitle>
+          <SectionTitle>Empowering Your Coaching Journey</SectionTitle>
+          <Description>
+            With my partnership, you can regain control over your time and fully devote yourself to what you love most - coaching.
+          </Description>
+        </Content>
+        <CustomAutofitGrid>
+          {FEATURES.map((singleFeature, idx) => (
+            <BasicSection key={singleFeature.title} imageUrl={singleFeature.imageUrl} title={singleFeature.title} overTitle="" secondary>
+              {singleFeature.description}
+            </BasicSection>
+            // <BasicCard key={singleFeature.title} {...singleFeature} showSolution={showSolution} />
+          ))}
+        </CustomAutofitGrid>
+        <ContentBottom>
+          <SectionTitle>Are you ready to transform your coaching business?</SectionTitle>
+        </ContentBottom>
+        {/* <Description>What happens, when you get tired of spending hours each week on above tasks?</Description>
             <Description>What happens, to your freedom, for which you left your 9-5?</Description>
-            <Description>So, Stop Being Traditional Coach, And Be A Advanced Digital Coach Instead</Description>
-            <NextLink href="#solution" passHref>
-              <Button onClick={handleClick}>
-                Click Here For Solution <span>&rarr;</span>
-              </Button>
-            </NextLink>
-          </ContentWrapper>
-        </FeaturesWrapper>
-      ) : (
-        <FeaturesWrapper id="solution">
-          <ContentWrapper>
-            <Content>
-              <OverTitle>Be An Advanced COach Instead</OverTitle>
-              <SectionTitle>Streamline your business to make it 2X!</SectionTitle>
-              <Description>
-                Now when you are ready to TRANSFORM and SCALE, <br /> I, with my website service can help you to automate and scale your
-                business 2X!
-              </Description>
-              <Description>Read to know how 👇</Description>
-            </Content>
-            <CustomAutofitGrid>
-              {FEATURES.map((singleFeature, idx) => (
-                <BasicCard key={singleFeature.title} {...singleFeature} showSolution={showSolution} />
-              ))}
-            </CustomAutofitGrid>
-            <Description>I now sugggest, dont waste another minute on tedious daily tasks.</Description>
-            <Description>Let me help you attain freedom in your diggital coachingg business and 2X it!</Description>
-            <Description>
-              Dont worry if you are still clueless about all of this,{' '}
-              <NextLink href="#caledly" passHref>
-                BOOK A FREE CALL NOW
-              </NextLink>
-              , and I will pateintly craft a customised solution for your business to 2X!
-            </Description>
-            <Description>NO TIME LIMIT FOR FREE CALL, I really want to help you 2X!</Description>
-          </ContentWrapper>
-        </FeaturesWrapper>
-      )}
-    </>
+            <Description>So, Stop Being Traditional Coach, And Be A Advanced Digital Coach Instead</Description> */}
+        <NextLink href="https://calendly.com/imkaransangoi/freewebsitecall" passHref>
+          <Button>
+            Book a Free Call Now <span>&rarr;</span>
+          </Button>
+        </NextLink>
+      </ContentWrapper>
+    </FeaturesWrapper>
   );
 }
 
 const CustomAutofitGrid = styled(AutofitGrid)`
-  --autofit-grid-item-size: 40rem;
+  --autofit-grid-item-size: 100%;
   margin-top: 4rem;
   width: 100%;
 
   ${media('<=tablet')} {
-    --autofit-grid-item-size: 30rem;
-  }
-
-  ${media('<=phone')} {
-    --autofit-grid-item-size: 100%;
+    margin-top: 2rem;
+    grid-gap: 0;
   }
 `;
 
@@ -150,7 +100,11 @@ const FeaturesWrapper = styled(Container)`
   align-items: center;
   flex-direction: column;
   justify-content: center;
-  background-color: #011c27;
+  background-color: #1d3657;
+  padding: 5rem 0;
+  ${media('<=tablet')} {
+    padding: 5rem 2rem;
+  }
 `;
 
 const ContentWrapper = styled(Container)`
@@ -173,8 +127,14 @@ const Content = styled.div`
   text-align: center;
   color: white;
   & > *:first-child {
-    color: rgb(var(--secondary));
+    color: rgb(var(--primary));
   }
+`;
+
+const ContentBottom = styled.div`
+  text-align: center;
+  color: white;
+  margin-top: 4rem;
 `;
 
 const Description = styled.div`
