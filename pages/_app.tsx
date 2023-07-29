@@ -20,10 +20,10 @@ import { NewsletterModalContextProvider, useNewsletterModalContext } from 'conte
 import { NavItems } from 'types';
 
 const navItems: NavItems = [
-  { title: 'Awesome SaaS Features', href: '/features' },
-  { title: 'Pricing', href: '/pricing' },
-  { title: 'Contact', href: '/contact' },
-  { title: 'Book Free Call', href: '/sign-up', outlined: true },
+  { title: 'How I Can Help', href: '/#features' },
+  { title: 'Free Guide', href: '/#freeguide' },
+  { title: 'Contact Me', href: '/contact' },
+  { title: 'Book Free Call', href: 'https://calendly.com/imkaransangoi/freewebsitecall', outlined: true },
 ];
 
 const TinaCMS = dynamic(() => import('tinacms'), { ssr: false });
