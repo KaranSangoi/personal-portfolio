@@ -13,12 +13,12 @@ import '@fontsource/poppins';
 export const GlobalStyle = createGlobalStyle`
 
 .next-light-theme {
-  --background: 1,28,39;
-  --secondBackground: 255,255,255;
-  --text: 10,18,30;
+  --background: 29,54,87;
+  --secondBackground: 233,233,233;
+  --text: 29,54,87;
   --textSecondary: 255,255,255;
-  --primary: 46,171,191; 
-  --secondary: 182,84,123;
+  --primary: 238,86,34; 
+  --secondary: 233,233,233;
   --tertiary: 231,241,251;
   --cardBackground: 255,255,255;
   --inputBackground: 255,255,255;

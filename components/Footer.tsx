@@ -1,5 +1,6 @@
 import NextLink from 'next/link';
-import { FacebookIcon, LinkedinIcon, TwitterIcon } from 'react-share';
+import { FacebookIcon, LinkedinIcon, TwitterIcon, InstapaperIcon } from 'react-share';
+import { SocialIcon } from 'react-social-icons';
 import styled from 'styled-components';
 import Container from 'components/Container';
 import { media } from 'utils/media';
@@ -11,45 +12,46 @@ type FooterItems = SingleFooterList[];
 
 const footerItems: FooterItems = [
   {
-    title: 'Company',
+    title: 'Important Links',
     items: [
       { title: 'Privacy Policy', href: '/privacy-policy' },
       { title: 'Cookies Policy', href: '/cookies-policy' },
-    ],
-  },
-  {
-    title: 'Product',
-    items: [
       { title: 'Features', href: '/features' },
-      { title: 'Something', href: '/something' },
-      { title: 'Something else', href: '/something-else' },
-      { title: 'And something else', href: '/and-something-else' },
     ],
   },
+  // {
+  //   title: 'Product',
+  //   items: [
+
+  //     { title: 'Something', href: '/something' },
+  //     { title: 'Something else', href: '/something-else' },
+  //     { title: 'And something else', href: '/and-something-else' },
+  //   ],
+  // },
   {
     title: 'Knowledge',
     items: [
       { title: 'Blog', href: '/blog' },
       { title: 'Contact', href: '/contact' },
-      { title: 'FAQ', href: '/faq' },
-      { title: 'Help Center', href: '/help-center' },
+      // { title: 'FAQ', href: '/faq' },
+      //{ title: 'Help Center', href: '/help-center' },
     ],
   },
-  {
-    title: 'Something',
-    items: [
-      { title: 'Features2', href: '/features2' },
-      { title: 'Something2', href: '/something2' },
-      { title: 'Something else2', href: '/something-else2' },
-      { title: 'And something else2', href: '/and-something-else2' },
-    ],
-  },
+  // {
+  //   title: 'Something',
+  //   items: [
+  //     { title: 'Features2', href: '/features2' },
+  //     { title: 'Something2', href: '/something2' },
+  //     { title: 'Something else2', href: '/something-else2' },
+  //     { title: 'And something else2', href: '/and-something-else2' },
+  //   ],
+  // },
 ];
 
 export default function Footer() {
   return (
     <FooterWrapper>
-      <Container>
+      <ContentWrapper>
         <ListContainer>
           {footerItems.map((singleItem) => (
             <FooterList key={singleItem.title} {...singleItem} />
@@ -57,27 +59,14 @@ export default function Footer() {
         </ListContainer>
         <BottomBar>
           <ShareBar>
-            <NextLink href="https://www.twitter.com/my-saas-startup" passHref>
-              <a>
-                <TwitterIcon size={50} round={true} />
-              </a>
-            </NextLink>
-
-            <NextLink href="https://www.facebook.com/my-saas-startup" passHref>
-              <a>
-                <FacebookIcon size={50} round={true} />
-              </a>
-            </NextLink>
-
-            <NextLink href="https://www.linkedin.com/my-saas-startup" passHref>
-              <a>
-                <LinkedinIcon size={50} round={true} />
-              </a>
-            </NextLink>
+            <SocialIcon url="https://www.instagram.com/imkaransangoi/" />
+            <SocialIcon url="https://www.facebook.com/imkaransangoi/" />
+            <SocialIcon url="https://www.linkedin.com/in/imkaransangoi/" />
+            <SocialIcon url="https://twitter.com/imkaransangoi" />
           </ShareBar>
-          <Copyright>&copy; Copyright 2021 My Saas Startup</Copyright>
+          <Copyright>&copy; Copyright 2023 Karan Sangoi. All rights reserved.</Copyright>
         </BottomBar>
-      </Container>
+      </ContentWrapper>
     </FooterWrapper>
   );
 }
@@ -106,15 +95,37 @@ function ListItem({ title, href }: SingleFooterListItem) {
 const FooterWrapper = styled.div`
   padding-top: 10rem;
   padding-bottom: 4rem;
-  background: rgb(var(--secondary));
+  background: rgb(var(--text));
   color: rgb(var(--textSecondary));
+  display: flex;
+  justify-content: center;
+  ${media('<=tablet')} {
+    padding: 5rem 2rem;
+  }
+`;
+
+const ContentWrapper = styled(Container)`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  padding: 0;
+  flex-direction: row;
+
+  ${media('<=phone')} {
+    flex-direction: column;
+  }
+
+  a {
+    margin-top: 1rem;
+  }
 `;
 
 const ListContainer = styled.div`
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
 `;
 
 const ListHeader = styled.p`
@@ -134,13 +145,11 @@ const ListWrapper = styled.div`
   }
 
   ${media('<=tablet')} {
-    flex: 0 40%;
     margin-right: 1.5rem;
   }
 
   ${media('<=phone')} {
-    flex: 0 100%;
-    margin-right: 0rem;
+    margin-right: 1.5rem;
   }
 `;
 
@@ -161,14 +170,14 @@ const ShareBar = styled.div`
 
 const Copyright = styled.p`
   font-size: 1.5rem;
-  margin-top: 0.5rem;
+  margin-top: 1.5rem;
 `;
 
 const BottomBar = styled.div`
-  margin-top: 6rem;
+  height: 50%;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
 
   ${media('<=tablet')} {
     flex-direction: column;

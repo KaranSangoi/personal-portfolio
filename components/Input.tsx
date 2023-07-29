@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { media } from 'utils/media';
 
 const Input = styled.input`
   border: 1px solid rgb(var(--inputBackground));
@@ -12,6 +13,9 @@ const Input = styled.input`
   &:focus {
     outline: none;
     box-shadow: var(--shadow-lg);
+  }
+  ${media('<=tablet')} {
+    width: 100%;
   }
 `;
 

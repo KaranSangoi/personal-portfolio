@@ -43,8 +43,11 @@ const HeaderContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(var(--secondary));
+  background: rgb(var(--background));
   min-height: 40rem;
+  ${media('<=tablet')} {
+    min-height: 25rem;
+  }
 `;
 
 const Title = styled(SectionTitle)`
@@ -67,4 +70,7 @@ const Description = styled.div`
 const ChildrenWrapper = styled.div`
   margin-top: 10rem;
   margin-bottom: 10rem;
+  ${media('<=tablet')} {
+    margin: 1rem;
+  }
 `;
