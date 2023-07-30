@@ -16,6 +16,7 @@ export default function RichText(props: { content: TinaMarkdownContent | TinaMar
 
 const Container = styled.div`
   display: flex;
+  padding-bottom: 3.8rem;
   ${'' /* Opting-out of margin-collapse */}
 
   flex-direction: column;
@@ -54,7 +55,7 @@ const Container = styled.div`
     }
 
     &:not(:last-child) {
-      margin-bottom: 2.7rem;
+      margin-bottom: 3.7rem;
     }
   }
 `;
@@ -65,7 +66,7 @@ const Paragraph = styled.p`
   hanging-punctuation: first;
 
   &:not(:last-child) {
-    margin-bottom: 2.7rem;
+    margin-bottom: 3.7rem;
   }
 
   & + ul,
@@ -77,7 +78,7 @@ const Paragraph = styled.p`
 const SecondHeading = styled.h2`
   font-size: 2.5rem;
   line-height: 3.75rem;
-  margin-bottom: 3.75rem;
+  margin-bottom: 1rem;
 `;
 
 const ThirdHeading = styled.h3`

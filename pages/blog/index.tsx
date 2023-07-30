@@ -8,10 +8,7 @@ import { getAllPosts } from 'utils/postsFetcher';
 
 export default function BlogIndexPage({ posts }: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
-    <Page
-      title="My SaaS Startup Blog"
-      description="Culpa duis reprehenderit in ex amet cillum nulla do in enim commodo. Sunt ut excepteur et est aliqua anim ea excepteur fugiat voluptate. Fugiat exercitation dolore laboris do quis consectetur eiusmod tempor consequat."
-    >
+    <BlogPage title="Embrace the Digital Leap" description="Explore How Technology and Automation Can Transform Your Online Business">
       <CustomAutofitGrid>
         {posts.map((singlePost, idx) => (
           <ArticleCard
@@ -23,7 +20,7 @@ export default function BlogIndexPage({ posts }: InferGetStaticPropsType<typeof 
           />
         ))}
       </CustomAutofitGrid>
-    </Page>
+    </BlogPage>
   );
 }
 
@@ -41,6 +38,10 @@ const CustomAutofitGrid = styled(AutofitGrid)`
   .article-card-wrapper {
     max-width: 100%;
   }
+`;
+
+const BlogPage = styled(Page)`
+  min-height: 20rem !important;
 `;
 
 export async function getStaticProps() {

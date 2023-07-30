@@ -26,7 +26,7 @@ const HeaderContainer = styled.div`
   display: flex;
   flex-direction: column;
   max-width: 90rem;
-  margin-bottom: 8rem;
+  margin-bottom: 6rem;
 `;
 
 const Title = styled.h1`

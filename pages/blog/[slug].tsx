@@ -148,7 +148,8 @@ const CustomContainer = styled(Container)`
   position: relative;
   max-width: 90rem;
   margin: 10rem auto;
-
+  background-color: rgb(var(--textSecondary));
+  padding: 0 3rem;
   ${media('<=tablet')} {
     margin: 5rem auto;
   }
