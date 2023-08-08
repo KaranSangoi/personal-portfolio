@@ -13,20 +13,22 @@ const footerItems: FooterItems = [
   {
     title: 'Important Links',
     items: [
-      { title: 'Privacy Policy', href: '/privacy-policy' },
-      { title: 'Cookies Policy', href: '/cookies-policy' },
+      // { title: 'Privacy Policy', href: '/privacy-policy' },
+      // { title: 'Cookies Policy', href: '/cookies-policy' },
       { title: 'Features', href: '/features' },
-    ],
-  },
-  {
-    title: 'Knowledge',
-    items: [
       { title: 'Blog', href: '/blog' },
       { title: 'Contact', href: '/contact' },
-      // { title: 'FAQ', href: '/faq' },
-      //{ title: 'Help Center', href: '/help-center' },
     ],
   },
+  // {
+  //   title: 'Knowledge',
+  //   items: [
+  //     { title: 'Blog', href: '/blog' },
+  //     { title: 'Contact', href: '/contact' },
+  //     // { title: 'FAQ', href: '/faq' },
+  //     //{ title: 'Help Center', href: '/help-center' },
+  //   ],
+  // },
 ];
 
 export default function Footer() {

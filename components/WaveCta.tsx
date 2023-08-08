@@ -18,7 +18,8 @@ export default function WaveCta() {
           <OverTitle>Ready to Automate Your Success?</OverTitle>
           <Title>Download Our Free Guide to Getting Started with Coaching Business Automation</Title>
           <CustomButtonGroup>
-            <Button onClick={() => setIsModalOpened(true)}>
+            {/* <Button onClick={() => setIsModalOpened(true)}> */}
+            <Button href="https://imkaransangoi.gumroad.com/l/gqfio">
               Download Now <span>&rarr;</span>
             </Button>
           </CustomButtonGroup>

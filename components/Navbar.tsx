@@ -95,7 +95,7 @@ function NavItem({ href, title, outlined }: SingleNavItem) {
   }
 
   if (outlined) {
-    return <CustomButton onClick={showNewsletterModal}>{title}</CustomButton>;
+    return <CustomButton href={href}>{title}</CustomButton>;
   }
 
   return (

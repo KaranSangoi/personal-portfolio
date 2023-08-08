@@ -42,6 +42,19 @@ function MyApp({ Component, pageProps }: AppProps) {
           }}
         /> */}
         {/* <script async src="https://www.google-analytics.com/analytics.js"></script> */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=G-WQXZ7Z88TG`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-WQXZ7Z88TG', {
+              page_path: window.location.pathname,
+            });
+          `,
+          }}
+        />
       </Head>
       <ColorModeScript />
       <GlobalStyle />
