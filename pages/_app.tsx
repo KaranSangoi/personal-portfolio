@@ -56,7 +56,7 @@ function MyApp({ Component, pageProps }: AppProps) {
           }}
         />
       </Head>
-      <ColorModeScript />
+      {/* <ColorModeScript /> */}
       <GlobalStyle />
 
       <Providers>
