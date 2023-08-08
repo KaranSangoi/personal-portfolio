@@ -1,9 +1,10 @@
+import { GetServerSideProps } from 'next';
 import fs from 'fs';
 import path from 'path';
 
 const Sitemap = () => {};
 
-export const getServerSideProps = async ({ res }) => {
+export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   // List all .mdx files from the posts folder
   const postsDirectory = path.join(process.cwd(), 'posts');
   const filenames = fs.readdirSync(postsDirectory);
