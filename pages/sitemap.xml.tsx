@@ -1,50 +1,53 @@
-export default function handler(req, res) {
-  res.statusCode = 200;
+import fs from 'fs';
+import path from 'path';
+
+const Sitemap = () => {};
+
+export const getServerSideProps = async ({ res }) => {
+  // List all .mdx files from the posts folder
+  const postsDirectory = path.join(process.cwd(), 'posts');
+  const filenames = fs.readdirSync(postsDirectory);
+
+  // Extract slugs from filenames
+  const slugs = filenames.map((filename) => filename.replace('.mdx', ''));
+
+  // Define the base URL for your site
+  const baseUrl = 'http://imkaransangoi.com';
+
+  // Static sitemap string for your base routes
+  const staticPages = `
+    <url><loc>${baseUrl}/</loc></url>
+    <url><loc>${baseUrl}/#features</loc></url>
+    <url><loc>${baseUrl}/#freeguide</loc></url>
+    <url><loc>${baseUrl}/contact</loc></url>
+    <url><loc>${baseUrl}/#readalong</loc></url>
+    <url><loc>${baseUrl}/blog</loc></url>
+    <url><loc>${baseUrl}/features</loc></url>
+  `;
+
+  // Start of the sitemap string
+  let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+  <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    ${staticPages}`;
+
+  // Loop through posts and append to the sitemap string
+  slugs.forEach((slug) => {
+    sitemap += `
+      <url>
+        <loc>${baseUrl}/blog/${slug}</loc>
+      </url>`;
+  });
+
+  // Close the sitemap string
+  sitemap += `</urlset>`;
+
   res.setHeader('Content-Type', 'text/xml');
-  // Instructing the Vercel edge to cache the file
-  res.setHeader('Cache-control', 'stale-while-revalidate, s-maxage=3600');
-  // generate sitemap here
-  const xml = `<?xml version="1.0" encoding="UTF-8"?> 
-      <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"> 
-      <url>
-        <loc>http://imkaransangoi.com/</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/#features</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/#freeguide</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/contact</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/#readalong</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/blog</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/features</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/blog/5-Biggest-Challenges-Faced-by-Online-Coaches</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/blog/Overcoming-Tech-Fears-for-Online-Coaches</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/blog/The-5-Unexpected-Benefits-of-Being-an-Online-Coach</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/blog/Unlocking-the-Power-of-Automation-in-Online-Coaching</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/blog/busting-myths-automation-online-coaching</loc>
-      </url>
-      <url>
-        <loc>http://imkaransangoi.com/blog/how-tech-elevates-coaching-business</loc>
-      </url>
-      </urlset>`;
-  res.end(xml);
-}
+  res.write(sitemap);
+  res.end();
+
+  return {
+    props: {},
+  };
+};
+
+export default Sitemap;
