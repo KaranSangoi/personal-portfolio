@@ -68,7 +68,7 @@ export default function Navbar({ items }: NavbarProps) {
       <Content>
         <NextLink href="/" passHref>
           <LogoWrapper>
-            <img src="logo.png" alt="logo" width={128} height={128} />
+            <img src="logo.png" alt="logo" width="10rem" height="10rem" />
           </LogoWrapper>
         </NextLink>
         <NavItemList>
@@ -171,7 +171,7 @@ const NavbarContainer = styled.div<NavbarContainerProps>`
   top: 0;
   padding: 1.5rem 0;
   width: 100%;
-  height: 8rem;
+  height: 10rem;
   z-index: var(--z-navbar);
   justify-content: center;
   background-color: #1d3657;
