@@ -39,7 +39,7 @@ export default function Homepage({ posts }: InferGetStaticPropsType<typeof getSt
                 Coaching is your passion, and you're great at it. But is your business as successful as it could be? <br /> Does this sound
                 familiar?
               </Description>
-              <BasicSection imageUrl="/stress.svg" title="You're clocking in long hours but are you truly productive?" overTitle="">
+              <BasicSection imageUrl="/Stress.svg" title="You're clocking in long hours but are you truly productive?" overTitle="">
                 <p>
                   Each day, you're investing hours responding to direct messages, following up, and waiting for responses. It's overwhelming
                   and takes away time that you could be using for coaching.
