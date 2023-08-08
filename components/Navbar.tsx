@@ -68,7 +68,7 @@ export default function Navbar({ items }: NavbarProps) {
       <Content>
         <NextLink href="/" passHref>
           <LogoWrapper>
-            <img src="logo.png" alt="logo" width="10rem" height="10rem" />
+            <img src="logo.png" alt="logo" width={100} height={100} />
           </LogoWrapper>
         </NextLink>
         <NavItemList>
