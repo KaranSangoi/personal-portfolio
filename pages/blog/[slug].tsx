@@ -72,7 +72,7 @@ export default function SingleArticlePage(props: InferGetStaticPropsType<typeof 
       <MetadataHead {...meta} />
       <CustomContainer id="content" ref={contentRef}>
         <ShareWidget title={title} slug={slug} />
-        <Header title={title} formattedDate={formattedDate} imageUrl={absoluteImageUrl} readTime={readTime} />
+        <Header title={title} formattedDate={formattedDate} imageUrl={imageUrl} readTime={readTime} />
         <MDXRichText content={content} />
       </CustomContainer>
     </>
