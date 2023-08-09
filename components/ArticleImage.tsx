@@ -18,6 +18,7 @@ export default function ArticleImage({ src, caption, ...rest }: ArticleImageProp
           blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mPkj6+vBwAC4AFuNSmtGAAAAABJRU5ErkJggg=="
           layout="fill"
           objectFit="cover"
+          unoptimized={true}
           {...rest}
         />
       </ImageWrapper>
