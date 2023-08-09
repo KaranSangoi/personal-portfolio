@@ -13,7 +13,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const slugs = filenames.map((filename) => filename.replace('.mdx', ''));
 
   // Define the base URL for your site
-  const baseUrl = 'http://imkaransangoi.com';
+  const baseUrl = 'https://imkaransangoi.com';
 
   // Static sitemap string for your base routes
   const staticPages = `

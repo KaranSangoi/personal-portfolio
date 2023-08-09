@@ -65,6 +65,7 @@ export default function SingleArticlePage(props: InferGetStaticPropsType<typeof 
         <noscript>
           <link rel="stylesheet" href="/prism-theme.css" />
         </noscript>
+        <link rel="icon" type="image/png" href="/logo.png" />
       </Head>
       <OpenGraphHead slug={slug} {...meta} />
       <StructuredDataHead slug={slug} {...meta} />
