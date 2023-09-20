@@ -98,7 +98,7 @@ export default function Testimonials() {
             <br />
             <br />
             Ready to discover the magic of automation and embrace the freedom it brings? <br />{' '}
-            <a href="https://calendly.com/imkaransangoi/freewebsitecall">Let's start by saying hi!</a>
+            <a href="https://calendly.com/imkaransangoi/freeconsultingcall">Let's start by saying hi!</a>
           </DescriptionMe>
         </AboutMeWrapper>
       </ContentWrapper>

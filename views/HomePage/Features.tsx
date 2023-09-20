@@ -71,7 +71,7 @@ export default function Features() {
         <ContentBottom>
           <SectionTitle>Are you ready to transform your coaching business?</SectionTitle>
         </ContentBottom>
-        <NextLink href="https://calendly.com/imkaransangoi/freewebsitecall" passHref>
+        <NextLink href="https://calendly.com/imkaransangoi/freeconsultingcall" passHref>
           <Button>
             Book a Free Call Now <span>&rarr;</span>
           </Button>

@@ -23,7 +23,7 @@ const navItems: NavItems = [
   { title: 'How I Can Help', href: '/#features' },
   { title: 'Free Guide', href: '/#freeguide' },
   { title: 'Contact Me', href: '/contact' },
-  { title: 'Book Free Call', href: 'https://calendly.com/imkaransangoi/freewebsitecall', outlined: true },
+  { title: 'Book Free Call', href: 'https://calendly.com/imkaransangoi/freeconsultingcall', outlined: true },
 ];
 
 const TinaCMS = dynamic(() => import('tinacms'), { ssr: false });
