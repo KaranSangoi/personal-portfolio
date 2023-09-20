@@ -19,7 +19,7 @@ export default function Cta() {
             Then, without wasting any time, book a free call with me, so that I can explain to you visually, how can I help.
           </Description>
           <ButtonGroup>
-            <NextLink href="#calendly" passHref>
+            <NextLink href="https://calendly.com/imkaransangoi/freeconsultingcall" passHref>
               <Button>
                 Book Free Call <span>&rarr;</span>
               </Button>

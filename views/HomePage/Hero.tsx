@@ -19,7 +19,7 @@ export default function Hero() {
           I help coaches like you maximize your time, serve more clients, and grow your influence without the stress.
         </Description>
         <CustomButtonGroup>
-          <Button href="https://calendly.com/imkaransangoi/freewebsitecall">
+          <Button href="https://calendly.com/imkaransangoi/freeconsultingcall">
             Yes, I want to 2X my Coaching Impact! <span>&rarr;</span>
           </Button>
           <br />
