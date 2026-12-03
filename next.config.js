@@ -13,6 +13,12 @@ module.exports = withBundleAnalyzer({
     imageSizes: [64, 128],
   },
   swcMinify: true,
+  async rewrites() {
+    return [
+      { source: '/agency-partners', destination: '/agency-partners.html' },
+      { source: '/samples/:slug', destination: '/samples/:slug.html' },
+    ];
+  },
   compiler: {
     styledComponents: true,
   },

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White-Label Location Pages for SEO Agencies | KARPSAN TECH</title>
+<meta name="description" content="White-label SEO location pages for UK and Australian agencies. Built in your client's site, priced per page, delivered monthly. Try 3 pages free.">
+<style>
+  :root {
+    --ink: #121a21; --muted: #4c5a66; --line: #dfe5ea; --bg: #ffffff; --soft: #f4f6f8;
+    --brand: #13324a; --accent: #2f7d5b; --accent-soft: #e6f2ec; --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 17px; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: .4px; color: var(--brand); text-decoration: none; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none;
+         padding: 12px 20px; border-radius: var(--radius); min-height: 44px; }
+  .btn.ghost { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+  .hero { padding: 56px 0 48px; background: var(--soft); border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 14px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 10px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 16px; color: var(--brand); letter-spacing: -0.6px; max-width: 820px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0 0 26px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  section { padding: 52px 0; }
+  section.soft { background: var(--soft); }
+  h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.2; margin: 0 0 14px; color: var(--brand); letter-spacing: -0.3px; }
+  h3 { font-size: 18px; margin: 0 0 8px; }
+  .intro { color: var(--muted); max-width: 740px; margin: 0; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 26px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px 16px 62px; }
+  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 32px; height: 32px; border-radius: 50%;
+                      background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .steps strong { display: block; }
+  .pilot { background: var(--accent-soft); border: 1px solid #bfdccd; border-radius: var(--radius); padding: 28px; }
+  .pilot h2 { margin-top: 0; }
+  .pilot ul, .panel ul { margin: 12px 0 0; padding-left: 20px; }
+  .pilot li, .panel li { margin: 6px 0; }
+  .two { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; margin-top: 24px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .samples { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  .samples a { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+               text-decoration: none; color: var(--ink); }
+  .samples a span { display: block; color: var(--muted); font-size: 15px; }
+  .samples a strong { color: var(--accent); }
+  details { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; background: #fff; margin-top: 12px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+  .contact { background: var(--brand); color: #fff; padding: 52px 0; text-align: center; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #cfdbe5; max-width: 620px; margin: 0 auto 22px; }
+  .contact .actions { justify-content: center; }
+  .contact .btn.ghost { color: #fff; border-color: rgba(255,255,255,.75); }
+  footer { font-size: 14px; color: var(--muted); padding: 24px 0; }
+  /* Hero animation: page list -> pages built -> live */
+  .hero-grid { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.05fr 1fr; } }
+  .anim { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(19,50,74,.10); overflow: hidden; }
+  .anim-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #f8fafb; }
+  .anim-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d5dce2; }
+  .anim-bar span { margin-left: 8px; font-size: 13px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .anim-body { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 14px; padding: 16px; min-height: 300px; }
+  .anim h4 { margin: 0 0 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .rows li { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .rows li b { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #c9d3db; flex: none; position: relative; animation: tick 12s infinite; }
+  .rows li b::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .rows li:nth-child(1) b { animation-delay: 0s; } .rows li:nth-child(2) b { animation-delay: .5s; }
+  .rows li:nth-child(3) b { animation-delay: 1s; } .rows li:nth-child(4) b { animation-delay: 1.5s; }
+  @keyframes tick { 0%,8% { background: #fff; border-color: #c9d3db; } 12%,92% { background: var(--accent); border-color: var(--accent); } 100% { background: #fff; border-color: #c9d3db; } }
+  .pages { position: relative; }
+  .pg { position: absolute; left: 0; right: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 10px; opacity: 0; animation: build 12s infinite; }
+  .pg:nth-of-type(1) { top: 26px; animation-delay: 2.5s; } .pg:nth-of-type(2) { top: 112px; animation-delay: 4s; } .pg:nth-of-type(3) { top: 198px; animation-delay: 5.5s; }
+  .pg .hd { height: 22px; border-radius: 5px; background: linear-gradient(90deg, #13324a, #2f7d5b); margin-bottom: 7px; }
+  .pg .ln { height: 6px; border-radius: 3px; background: #e3e9ee; margin: 5px 0; }
+  .pg .ln.s { width: 60%; }
+  .pg em { position: absolute; right: 8px; top: 6px; font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 20px; padding: 2px 8px; opacity: 0; animation: live 12s infinite; }
+  .pg:nth-of-type(1) em { animation-delay: 2.5s; } .pg:nth-of-type(2) em { animation-delay: 4s; } .pg:nth-of-type(3) em { animation-delay: 5.5s; }
+  @keyframes build { 0% { opacity: 0; transform: translateY(14px); } 6%,78% { opacity: 1; transform: none; } 86%,100% { opacity: 0; transform: none; } }
+  @keyframes live { 0%,9% { opacity: 0; transform: scale(.6); } 12%,78% { opacity: 1; transform: none; } 86%,100% { opacity: 0; } }
+  .anim-foot { border-top: 1px solid var(--line); padding: 10px 16px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .anim-foot strong { color: var(--accent); }
+  @media (max-width: 420px) { .anim-body { grid-template-columns: 1fr; } .pages { min-height: 290px; } }
+  @media (prefers-reduced-motion: reduce) { .rows li b, .pg, .pg em { animation: none; opacity: 1; } .rows li b { background: var(--accent); border-color: var(--accent); } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="agency-partners.html">KARPSAN TECH</a>
+    <a class="btn" href="https://calendly.com/imkaransangoi/freeconsultingcall">Book a call</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+    <p class="eyebrow">For SEO and marketing agencies in the UK and Australia</p>
+    <h1>White-label location pages, built straight into your clients' sites</h1>
+    <p class="lead">You send the list of towns and services. We build the pages in your client's site, under your brand, with the on-page SEO done. Priced per page, delivered every month, and the first three pages are free.</p>
+    <p class="intro" style="margin:-8px 0 26px">Run by Karan Sangoi, a software developer with 10+ years of experience, so we can work in any CMS or custom-coded site your clients use.</p>
+    <div class="actions">
+      <a class="btn" href="#pilot">Start a free 3-page pilot</a>
+      <a class="btn ghost" href="#samples">See sample pages</a>
+    </div>
+    </div>
+    <div class="anim" role="img" aria-label="Animation: an agency's page list is ticked off, then each page is built and marked live">
+      <div class="anim-bar"><i></i><i></i><i></i><span>yourclient.co.uk/areas</span></div>
+      <div class="anim-body">
+        <div>
+          <h4>Your page list</h4>
+          <ul class="rows">
+            <li><b></b>Plumber, St Albans</li>
+            <li><b></b>Plumber, Harpenden</li>
+            <li><b></b>Boiler repair, Watford</li>
+            <li><b></b>Heating, Hatfield</li>
+          </ul>
+        </div>
+        <div class="pages">
+          <h4>Built in the client's site</h4>
+          <div class="pg"><em>Live</em><div class="hd"></div><div class="ln"></div><div class="ln s"></div></div>
+          <div class="pg"><em>Live</em><div class="hd"></div><div class="ln"></div><div class="ln s"></div></div>
+          <div class="pg"><em>Live</em><div class="hd"></div><div class="ln"></div><div class="ln s"></div></div>
+        </div>
+      </div>
+      <div class="anim-foot"><span>Title, meta, headings, alt text, internal links</span><strong>Live by the 5th</strong></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What you get</h2>
+    <p class="intro">Location and location-plus-service pages, ready to go live. Your team keeps the strategy and the client relationship. We do the page production.</p>
+    <div class="grid">
+      <div class="card"><h3>Built in the client's site</h3><p>Pages are built directly in the client's site builder, matching the existing template and design.</p></div>
+      <div class="card"><h3>Content included or supplied</h3><p>We work from your keyword list and content, or write the page copy to your brief.</p></div>
+      <div class="card"><h3>On-page SEO finished</h3><p>Title, meta description, headings, image alt text and internal links from the parent page.</p></div>
+      <div class="card"><h3>Checked before handover</h3><p>Every page is checked on desktop and mobile. You get a list of live URLs at the end of each batch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>How the monthly cycle works</h2>
+    <p class="intro">A simple routine so pages land at the same time every month and fit into your client reporting.</p>
+    <ol class="steps">
+      <li><strong>Send next month's page list</strong>At least a week before the month ends, send the towns, services and any content or keyword notes for each client.</li>
+      <li><strong>We build the pages</strong>We build each page in the client's site, or on a staging copy if you prefer.</li>
+      <li><strong>Pages go live between the 1st and 5th</strong>All pages are delivered live in the first five days of the month, with a list of URLs for your records.</li>
+    </ol>
+    <p class="intro" style="margin-top:18px">The free pilot does not need to wait for the monthly cycle. It can be turned round faster.</p>
+  </div>
+</section>
+
+<section id="pilot">
+  <div class="wrap">
+    <div class="pilot">
+      <h2>Try it free: a 3-page pilot</h2>
+      <p class="intro">Pick three pages on one client site, or on a staging copy. We build them. If the quality is not right for you, you owe nothing and you keep the pages.</p>
+      <ul>
+        <li>You choose the client and the pages.</li>
+        <li>No contract and no card details.</li>
+        <li>No minimum order if you carry on afterwards.</li>
+      </ul>
+      <p style="margin:20px 0 0"><a class="btn" href="https://calendly.com/imkaransangoi/freeconsultingcall">Book a call to set up a pilot</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>Pricing and terms</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>Priced per page</h3>
+        <p class="intro">You pay for each page delivered. There are two ways to buy:</p>
+        <ul>
+          <li><strong>Month to month.</strong> No commitment and no minimum.</li>
+          <li><strong>Six-month retainer.</strong> An agreed monthly page volume at a lower rate per page.</li>
+        </ul>
+        <p class="intro" style="margin-top:12px">Rates are quoted on a short call, in GBP or AUD.</p>
+      </div>
+      <div class="panel">
+        <h3>Working together</h3>
+        <ul>
+          <li>Fully white-label. Your client never sees our name.</li>
+          <li>NDA available on request.</li>
+          <li>Monthly invoice.</li>
+          <li>Access through a limited editor login, removed whenever you choose.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Any platform your client uses</h2>
+    <p class="intro">We work in whatever your client's website runs on. That includes WordPress (with Elementor, Divi or other builders), Wix, Webflow, HubSpot, Lovable and Replit sites, and custom-coded websites. If the site can take a new page, we can build it there.</p>
+  </div>
+</section>
+
+<section class="soft" id="samples">
+  <div class="wrap">
+    <h2>Sample pages</h2>
+    <p class="intro">The three samples below are built for an invented plumbing and heating company, so we never show an agency client's work. They show the page types agencies ask for most. Below them is a live site of our own.</p>
+    <ul class="samples">
+      <li><a href="samples/plumber-hertfordshire.html"><strong>County page</strong><span>Plumbers and heating engineers in Hertfordshire</span></a></li>
+      <li><a href="samples/plumber-st-albans.html"><strong>Town page</strong><span>Plumber in St Albans</span></a></li>
+      <li><a href="samples/boiler-installation-st-albans.html"><strong>Town and service page</strong><span>Boiler installation in St Albans</span></a></li>
+    </ul>
+    <h3 style="margin-top:30px">A live site we built</h3>
+    <ul class="samples">
+      <li><a href="https://physiosthanak.com/"><strong>physiosthanak.com</strong><span>A physiotherapy clinic in Mumbai, built and run by Karan. It has service pages plus location pages for Borivali, Dahisar, Kandivali and Malad.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions agencies ask</h2>
+    <details open>
+      <summary>Is this a good fit for us?</summary>
+      <p>It suits agencies whose SEO plans include new location pages every month, and whose team would rather spend that time on strategy and clients. We do page production only, not keyword research, strategy or link building.</p>
+    </details>
+    <details>
+      <summary>We have an in-house team. Why would we use you?</summary>
+      <p>Many agencies use outside help for overflow in busy months. There is no minimum, so you can send pages only when you need to.</p>
+    </details>
+    <details>
+      <summary>How do you get access to the client's site?</summary>
+      <p>Through a limited editor login that you can remove at any time. We can also work on a staging copy if you prefer.</p>
+    </details>
+    <details>
+      <summary>Is AI used?</summary>
+      <p>Pages are produced with an AI-assisted workflow, and I check every page myself before it is delivered. The free pilot lets you judge the result for yourself.</p>
+    </details>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <h2>Talk to Karan</h2>
+    <p>I'm Karan Sangoi, founder of KARPSAN TECH in Mumbai, with more than 10 years of experience as a software developer. Book a short call at a time that suits you, or email me with a few pages you would like to pilot.</p>
+    <div class="actions">
+      <a class="btn" style="background:#fff;color:#13324a" href="https://calendly.com/imkaransangoi/freeconsultingcall">Book a call</a>
+      <a class="btn ghost" href="mailto:karan@karpsantechseo.com">karan@karpsantechseo.com</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">KARPSAN TECH OPC Private Limited, Mumbai, India.</div>
+</footer>
+
+</body>
+</html>
