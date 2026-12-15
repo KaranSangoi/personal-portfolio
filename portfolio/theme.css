@@ -101,3 +101,11 @@ footer{background:#121315;border-top:1px solid var(--line)}
 .topic{display:grid;grid-template-columns:55% 41%;justify-content:space-between;align-items:center;margin:30px 0 70px}.topic h1{font-size:clamp(50px,5.45vw,88px)}.topic .lead{max-width:44ch}.topic .cover{aspect-ratio:1}
 @media(max-width:740px){.topic{display:block;margin:0 0 38px}.topic .cover{aspect-ratio:1.45}.topic h1{font-size:clamp(40px,10vw,65px)}}
 @media(max-width:350px){.network .btn,.sub .btn{font-size:13px;gap:10px}.intro h1{font-size:10.5vw}}
+@media(max-width:420px){
+header{gap:9px}.brand,.btn.alt{white-space:nowrap}.btn.alt{padding:0 12px}
+}
+@media(max-width:370px){
+:root{--pad:5vw}.btn.alt{padding:0 9px;gap:5px}.btn.alt svg{display:none}
+#menu{width:28px}.brand{gap:6px;font-size:16px}.brand svg{width:21px}
+.intro .bar{gap:15px}.intro .btn{padding:0 14px;gap:8px;font-size:14px}.intro .text{gap:5px}
+}
