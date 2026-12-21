@@ -107,7 +107,7 @@ page('/blog','Writing','Karan Sangoi’s archive of articles on software and aut
 page('/ai-integration','AI integration for agencies','White-label follow-up automations for agencies with HVAC and plumbing clients: unsold-estimate follow-up and past-customer campaigns, built by Karan Sangoi at a fixed price.',aiIntegration({button,arrow,down}));
 // The HVAC follow-up demo: its files are copied to /static/hvac-demo/ with the rest of portfolio/.
 write('ai-integration/demo.html',fs.readFileSync('portfolio/hvac-demo/index.html','utf8')
- .replace(/(href|src)="(style\.css|engine\.js|data\.js|app\.js)"/g,'$1="/static/hvac-demo/$2"')
+ .replace(/(href|src)="(style\.css|engine\.js|data\.js|app\.js)"/g,'$1="/static/hvac-demo/$2?v=2"')
  .replace('</head>','<link rel="icon" href="/static/k.svg">\n</head>')
  .replace('<body>','<body><div class="credit"><span>A working demo by Karan Sangoi. The company and customers are made up.</span><a href="/ai-integration">Back to the partner page</a></div>'));
 fs.rmSync('dist/static/hvac-demo/index.html');

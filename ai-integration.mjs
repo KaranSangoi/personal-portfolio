@@ -39,7 +39,7 @@ export function aiIntegration({button, arrow, down}){
 <div class="ai-sys">Follow-up stopped · office notified · visit booked</div></div>
 <div class="ai-float"><b>$65,780</b><span>in unsold estimates being followed up</span></div>
 <p class="ai-cap">From the demo, for a made-up shop</p></div>`;
- return `<link rel="stylesheet" href="/static/ai-integration.css">
+ return `<link rel="stylesheet" href="/static/ai-integration.css?v=2">
 <section class="ai-hero"><div><div class="eyebrow">For AI &amp; marketing agencies</div>
 <h1>Follow-up automations for your trade clients, under your brand<i>.</i></h1>
 <p class="lead">You sell it and keep the client. I build the estimate follow-up and past-customer campaigns for HVAC and plumbing shops, test them and keep them running. Your client never hears my name unless you want them to.</p>
