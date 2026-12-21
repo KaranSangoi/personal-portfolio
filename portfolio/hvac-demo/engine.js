@@ -18,6 +18,7 @@
   const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
   const render = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? String(v[k]) : m));
 
+  const lowerFirst = (s) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
   const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmtTime(ts) {
@@ -55,7 +56,7 @@
     const c = contact(st, ref) || {};
     const v = { company: st.company.name, owner: st.company.owner, phone: st.company.phone, first: c.first, last: c.last, system: c.system };
     if (c.job) {
-      Object.assign(v, { job: c.job, amount: money(c.amount), tech: c.tech, link: st.company.site + '/e/' + c.id,
+      Object.assign(v, { job: lowerFirst(c.job), amount: money(c.amount), tech: c.tech, link: st.company.site + '/e/' + c.id,
         expiry: fmtDay(startOfDay(c.createdAt) + 30 * DAY) });
     }
     if (c.lastVisit != null) {

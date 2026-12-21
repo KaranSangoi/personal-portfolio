@@ -78,7 +78,7 @@
     const open = st.tasks.filter((t) => !t.done).sort((a, b) => b.at - a.at);
     $('tasks').innerHTML = open.length ? open.slice(0, 6).map((t) => {
       const c = F.contact(st, t.ref);
-      return '<div class="task"><div class="ic ' + t.type + '" aria-hidden="true">' + (t.type === 'call' ? '\u260E' : '\u2709') + '</div><p>' + esc(t.type === 'call' ? 'Call ' + name(c) + ' about their ' + c.job.toLowerCase() : t.text) +
+      return '<div class="task"><div class="ic ' + t.type + '" aria-hidden="true">' + (t.type === 'call' ? '\u260E' : '\u2709') + '</div><p>' + esc(t.type === 'call' ? 'Call ' + name(c) + ' about their ' + F.vars(st, c.id).job : t.text) +
         '<small>' + esc(F.fmt(t.at)) + '</small></p><div class="row"><button type="button" data-open="' + esc(t.ref) + '">Open</button><button type="button" data-done="' + esc(t.id) + '" aria-label="Mark done">Done</button></div></div>';
     }).join('') + (open.length > 6 ? '<p class="muted">and ' + (open.length - 6) + ' more</p>' : '') : '<p class="empty">Nothing waiting. The follow-up is running on its own.</p>';
   }

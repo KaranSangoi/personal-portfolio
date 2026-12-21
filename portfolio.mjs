@@ -108,6 +108,7 @@ page('/ai-integration','AI integration for agencies','White-label follow-up auto
 // The HVAC follow-up demo: its files are copied to /static/hvac-demo/ with the rest of portfolio/.
 write('ai-integration/demo.html',fs.readFileSync('portfolio/hvac-demo/index.html','utf8')
  .replace(/(href|src)="(style\.css|engine\.js|data\.js|app\.js)"/g,'$1="/static/hvac-demo/$2"')
+ .replace('</head>','<link rel="icon" href="/static/k.svg">\n</head>')
  .replace('<body>','<body><div class="credit"><span>A working demo by Karan Sangoi. The company and customers are made up.</span><a href="/ai-integration">Back to the partner page</a></div>'));
 fs.rmSync('dist/static/hvac-demo/index.html');
 page('/404','Page not found','This page could not be found.',title('404','Page not found','This address may have changed.',button('Back home','/','btn')));
