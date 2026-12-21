@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HVAC follow-up demo</title>
+<meta name="claude:search" content="A guided, working demo of an HVAC estimate follow-up and past-customer reactivation system for a made-up heating and air company. You press play and watch weeks of automatic texts and emails, customer replies, opt-outs and booked visits move across a pipeline board, with a live phone feed, a money counter and a short tour. Looks like a polished small-business CRM or field-service follow-up app.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--acc)"/><path d="M7 24c6-1 9-6 12.5-12 2 4.5 5.5 6.5 13.5 6.5-5.5 3.2-9.7 4.2-14 4.3L15.5 30l-1.8-6.2c-2.4.1-4.6.2-6.7.2z" fill="#fff"/></svg>
+    <div><b>Kestrel Comfort</b><small>Heating &amp; Air · Follow-up desk</small></div>
+  </div>
+  <div class="clock" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Shop time</small><b id="now">Mon Jan 4, 8 AM</b></div></div>
+  <div class="ctl">
+    <button id="reset" type="button" class="ghost" title="Start the demo over">Reset</button>
+    <button id="d1" type="button" class="soft">+1 day</button>
+    <button id="w1" type="button" class="soft">+1 week</button>
+    <button id="play" type="button" class="play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playicon" d="M7 4.5v15l12.5-7.5z"/></svg><span id="playtext">Play</span></button>
+  </div>
+</header>
+
+<section class="tour" id="tour" aria-label="Guided tour">
+  <div class="tourin">
+    <div class="tourtext">
+      <small id="tourcount">Guided tour · step 1 of 5</small>
+      <h1 id="tourtitle">Unsold estimates follow up on themselves</h1>
+      <p id="tourbody">Every estimate a tech leaves behind gets a friendly text that evening, then a few more over three weeks. Nobody in the office has to remember.</p>
+    </div>
+    <div class="tourbtns">
+      <div class="dots" id="tourdots" aria-hidden="true"></div>
+      <button id="tournext" type="button" class="pri">Show me</button>
+      <button id="tourskip" type="button" class="link">Hide tour</button>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#overview">Overview</a><a href="#past">Past customers</a><a href="#messages">All messages</a><a href="#steps">Follow-up steps</a><a href="#connect">How it connects</a>
+</nav>
+<p class="note">Made-up company and customers. Nothing is really sent, and the clock is simulated.</p>
+
+<main>
+  <section id="v-overview" class="view">
+    <div class="stats" id="stats"></div>
+    <div class="grid">
+      <div class="col">
+        <div class="boardhead"><h2>Estimate pipeline</h2><p class="muted">Click any card to open the conversation.</p></div>
+        <div class="board" id="board"></div>
+        <div class="two">
+          <div class="panel"><h2>Waiting on the office</h2><div id="tasks"></div></div>
+          <div class="panel"><h2>Messages per day</h2><div id="act" class="act"></div><p class="legend"><i class="o"></i>sent automatically <i class="i"></i>customer replies</p></div>
+        </div>
+      </div>
+      <aside class="phonewrap" aria-label="Live texts">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phead"><b>Live texts</b><small>Everything the system sends and hears back</small></div>
+          <div class="feed" id="feed"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-past" class="view">
+    <div class="head"><h2>Win back past customers</h2><p>Texts people who haven't had a visit in a while, or whose system is getting old. A YES gets two open times from the calendar, and replying 1 or 2 books it. Members are skipped, since they already get tune-ups.</p></div>
+    <div class="two wide">
+      <div class="panel">
+        <h3>Who gets the text</h3>
+        <div class="form">
+          <label for="r-months">No visit in at least</label><div class="unit"><input id="r-months" type="number" min="1" max="60"><span>months</span></div>
+          <label for="r-age">Or a system at least</label><div class="unit"><input id="r-age" type="number" min="1" max="40"><span>years old</span></div>
+          <label for="r-cap">Texts per day, at most</label><div class="unit"><input id="r-cap" type="number" min="1" max="200"><span>a day</span></div>
+        </div>
+        <button id="start" type="button" class="pri wide">Start the campaign</button>
+        <p class="muted" id="cpstat"></p>
+      </div>
+      <div class="panel">
+        <h3>How it's going</h3>
+        <div class="funnel" id="funnel"></div>
+        <h3 style="margin-top:18px">What they receive</h3>
+        <div class="minithread" id="cppreview"></div>
+      </div>
+    </div>
+    <div class="people" id="cust"></div>
+  </section>
+
+  <section id="v-messages" class="view">
+    <div class="head"><h2>All messages</h2><p>Every text and email, newest first.</p></div>
+    <div class="chips" id="msgf"></div>
+    <div class="threadlist" id="allmsgs"></div>
+  </section>
+
+  <section id="v-steps" class="view">
+    <div class="head"><h2>The follow-up steps</h2><p>Change any wording or timing. Changes apply to every message not sent yet. Texts only go out Monday to Saturday, 9 AM to 7 PM, and stop as soon as a customer replies.</p></div>
+    <div class="form inline"><label for="pv">Show the wording for</label><select id="pv"></select></div>
+    <ol class="timeline" id="seq"></ol>
+    <div class="row"><button id="addstep" type="button" class="soft">Add a step</button><button id="savestep" type="button" class="pri">Save changes</button><span id="saved" class="muted"></span></div>
+  </section>
+
+  <section id="v-connect" class="view">
+    <div class="head"><h2>How it plugs into a real shop</h2><p>In a real build the same logic runs on a small server and talks to the tools the shop already pays for. The office keeps working the way it does today.</p></div>
+    <div class="flow">
+      <div class="node"><b>Field software</b><span>Jobber, Housecall Pro, or a Google Sheet</span></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="node hi"><b>Follow-up engine</b><span>Schedules each step inside texting hours</span></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="node"><b>Texts and email</b><span>Twilio on a registered number, email from the shop's domain</span></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="node"><b>Office</b><span>Replies, bookings and a note on the customer</span></div>
+    </div>
+    <div class="cards3">
+      <div class="panel"><h3>Stops by itself</h3><p class="muted">A reply, a booking, an approved estimate or the word STOP ends the follow-up at once.</p></div>
+      <div class="panel"><h3>Polite hours</h3><p class="muted">Nothing goes out at night or on Sundays. A step that falls outside waits for the next morning.</p></div>
+      <div class="panel"><h3>The shop's own voice</h3><p class="muted">Messages come from the tech who visited and use the shop's own name, prices and links.</p></div>
+    </div>
+  </section>
+</main>
+
+<div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dname">
+  <div class="dhead"><div class="avatar" id="dav"></div><div><b id="dname"></b><small id="dsub"></small></div><button id="dclose" type="button" class="ghost" aria-label="Close">Close</button></div>
+  <div id="djourney" class="journey"></div>
+  <div class="dphone"><div class="feed" id="dthread"></div></div>
+  <form id="replyform" class="reply">
+    <label for="replytext">Reply as the customer</label>
+    <div class="chips" id="quick"></div>
+    <div class="row nowrap"><input id="replytext" placeholder="Type a reply…" autocomplete="off"><button type="submit" class="pri">Send</button></div>
+  </form>
+  <div id="dact"></div>
+</div>
+<div id="scrim" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

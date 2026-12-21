@@ -2,6 +2,7 @@
 // Source assets live in portfolio/. Source posts remain in posts/.
 import fs from 'node:fs';
 import path from 'node:path';
+import {aiIntegration} from './ai-integration.mjs';
 const write=(name,body)=>{
  const file=path.join('dist',name);
  fs.mkdirSync(path.dirname(file),{recursive:true});
@@ -103,6 +104,12 @@ for(const post of posts){
  page('/blog/'+post.slug,post.title,post.description,`<article class="article">${title('Writing / '+esc(post.date),esc(post.title).replace(/\.$/,''),esc(post.description))}${article}<div class="bar">${button('All writing','/blog')}</div></article>`)
 }
 page('/blog','Writing','Karan Sangoi’s archive of articles on software and automation for coaches.',title('Archive','Writing','Notes from my work on technology and automation for online coaches.')+'<div class="section">'+posts.map(p=>tile(esc(p.date),esc(p.title),'/blog/'+p.slug)).join('')+'</div>');
+page('/ai-integration','AI integration for agencies','White-label follow-up automations for agencies with HVAC and plumbing clients: unsold-estimate follow-up and past-customer campaigns, built by Karan Sangoi at a fixed price.',aiIntegration({button,arrow,down}));
+// The HVAC follow-up demo: its files are copied to /static/hvac-demo/ with the rest of portfolio/.
+write('ai-integration/demo.html',fs.readFileSync('portfolio/hvac-demo/index.html','utf8')
+ .replace(/(href|src)="(style\.css|engine\.js|data\.js|app\.js)"/g,'$1="/static/hvac-demo/$2"')
+ .replace('<body>','<body><div class="credit"><span>A working demo by Karan Sangoi. The company and customers are made up.</span><a href="/ai-integration">Back to the partner page</a></div>'));
+fs.rmSync('dist/static/hvac-demo/index.html');
 page('/404','Page not found','This page could not be found.',title('404','Page not found','This address may have changed.',button('Back home','/','btn')));
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+base+url+'</loc></url>').join('')+'</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n');
