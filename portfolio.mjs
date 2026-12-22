@@ -104,7 +104,7 @@ for(const post of posts){
  page('/blog/'+post.slug,post.title,post.description,`<article class="article">${title('Writing / '+esc(post.date),esc(post.title).replace(/\.$/,''),esc(post.description))}${article}<div class="bar">${button('All writing','/blog')}</div></article>`)
 }
 page('/blog','Writing','Karan Sangoi’s archive of articles on software and automation for coaches.',title('Archive','Writing','Notes from my work on technology and automation for online coaches.')+'<div class="section">'+posts.map(p=>tile(esc(p.date),esc(p.title),'/blog/'+p.slug)).join('')+'</div>');
-page('/ai-integration','AI integration for agencies','White-label follow-up automations for agencies with HVAC and plumbing clients: unsold-estimate follow-up and past-customer campaigns, built by Karan Sangoi at a fixed price.',aiIntegration({button,arrow,down}));
+page('/ai-integration','AI integration for agencies','White-label follow-up automations for agencies with HVAC and plumbing clients: unsold-estimate follow-up and past-customer campaigns, built by Karan Sangoi.',aiIntegration({button,arrow,down}));
 // The HVAC follow-up demo: its files are copied to /static/hvac-demo/ with the rest of portfolio/.
 write('ai-integration/demo.html',fs.readFileSync('portfolio/hvac-demo/index.html','utf8')
  .replace(/(href|src)="(style\.css|engine\.js|data\.js|app\.js)"/g,'$1="/static/hvac-demo/$2?v=2"')

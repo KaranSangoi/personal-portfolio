@@ -43,8 +43,8 @@ export function aiIntegration({button, arrow, down}){
 <section class="ai-hero"><div><div class="eyebrow">For AI &amp; marketing agencies</div>
 <h1>Follow-up automations for your trade clients, under your brand<i>.</i></h1>
 <p class="lead">You sell it and keep the client. I build the estimate follow-up and past-customer campaigns for HVAC and plumbing shops, test them and keep them running. Your client never hears my name unless you want them to.</p>
-<div class="bar">${button('Try the live demo','/ai-integration/demo','btn')}${button('See the price','#price','text',down)}</div>
-<dl class="ai-facts"><div><dt>$900</dt><dd>per build, fixed</dd></div><div><dt>7 working days</dt><dd>to build and test</dd></div><div><dt>8+ years</dt><dd>as a full-stack developer</dd></div></dl></div>${phone}</section>
+<div class="bar">${button('Try the live demo','/ai-integration/demo','btn')}${button('How a build goes','#how','text',down)}</div>
+<dl class="ai-facts"><div><dt>7 working days</dt><dd>to build and test</dd></div><div><dt>8+ years</dt><dd>as a full-stack developer</dd></div></dl></div>${phone}</section>
 
 <section class="ai-band" id="what"><div class="eyebrow">What I build</div><h2>Follow-up on money the shop has already earned<i>.</i></h2>
 <p class="lead">It reuses the shop’s own customer list, so it’s cheap to run, and owners see bookings on the calendar instead of a new tool to learn.</p>
@@ -61,9 +61,6 @@ export function aiIntegration({button, arrow, down}){
 <section class="ai-band" id="how"><div class="eyebrow">How a build goes</div><h2>Seven working days from brief to review<i>.</i></h2>
 <ol class="ai-steps">${steps.map(([d,h,p])=>`<li><span>${d}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></section>
 
-<section class="ai-band" id="price"><div class="eyebrow">Price</div><h2>One fixed price<i>.</i></h2><p class="lead">No hourly billing. You set your own price to the client. Prices are in US dollars.</p>
-<div class="ai-price"><div class="ai-pbox main"><div class="ai-amt">$900 <small>per build</small></div><ul><li>Unsold-estimate follow-up and one past-customer campaign</li><li>Messages written for the shop’s trade and services</li><li>Connected to its field software, texting and email</li><li>Tested, with a white-label walkthrough video</li></ul></div>
-<div class="ai-pbox"><div class="ai-amt">$150 <small>a month</small></div><ul><li>Monitoring and fixes</li><li>Seasonal message changes</li><li>Add-ons such as renewals or review requests, quoted per build</li></ul></div></div></section>
 
 <section class="ai-band" id="about"><div class="eyebrow">Who builds it</div><h2>Karan Sangoi, full-stack developer in Mumbai<i>.</i></h2>
 <p class="lead">I’ve been a full-stack developer for 8+ years and run KARPSAN TECH. I write the code myself, so when a field-software API is awkward, the build still gets done.</p>
