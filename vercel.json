@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "echo 'Dependency-free portfolio build'",
+  "installCommand": "npm ci --prefix contact/runtime --ignore-scripts --no-audit --no-fund",
   "buildCommand": "node portfolio.mjs && node portfolio-check.mjs",
   "outputDirectory": "dist",
   "cleanUrls": true,

@@ -1,4 +1,5 @@
 import {existsSync,readFileSync} from 'node:fs';
+import {verifiedSMTP} from './contact/smtp-config.mjs';
 const fields={
  ai:['What work keeps coming back to you?','For example, I retype supplier orders even when they’re already in my inbox.'],
  ads:['What can’t you tell from your ads?','For example, I can see clicks, but I don’t know which ones became jobs.'],
@@ -9,7 +10,7 @@ const fields={
 };
 const options=[['ai','AI integration'],['ads','Google or Meta Ads'],['launch','App or software launch'],['web','Business website'],['other','Something else']];
 const contactEmail='hello@imkaransangoi.com';
-const deliveryIsVerified=process.env.CONTACT_DELIVERY_VERIFIED==='1'&&['CONTACT_RESEND_API_KEY','CONTACT_FROM','CONTACT_TO'].every(name=>process.env[name]?.trim());
+const deliveryIsVerified=verifiedSMTP(process.env);
 const directDelivery=process.env.SITES_PRIVATE_PREVIEW==='1'||deliveryIsVerified;
 const escape=text=>String(text).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 export { directDelivery };
@@ -23,12 +24,13 @@ export function enquiryForm({mode='other',compact=false,arrow='',label='Send mes
    <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email"></label></div>
    ${compact?`<input type="hidden" name="topic" value="${topic}">`:`<label>What do you need help with?<select name="topic" required><option value="" selected>Select one</option>${options.map(([value,name])=>`<option value="${value}">${name}</option>`).join('')}</select></label>`}
    ${compact&&mode==='ai'?'<p class="enquiry-next" id="enquiry-next">Tell me how you do it today. I’ll read it and suggest where to start.</p>':''}
-   <label>${question}<textarea ${compact&&mode==='ai'?'aria-describedby="enquiry-next"':''} name="message" required minlength="8" maxlength="2000" rows="${compact?2:4}" placeholder="${escape(placeholder)}"></textarea></label>
+   <label>${question}<textarea ${compact&&mode==='ai'?'aria-describedby="enquiry-next"':''} name="message" required minlength="10" maxlength="2000" rows="${compact?2:4}" placeholder="${escape(placeholder)}"></textarea></label>
    <div hidden aria-hidden="true"><label>Leave this field blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
    <div class="enquiry-actions">${directDelivery?`<button type="submit" class="r-action">${label} ${arrow}</button>`:`<button type="submit" class="r-action" disabled hidden data-draft-start>Open email draft ${arrow}</button><button type="button" class="draft-copy" hidden data-draft-copy>Copy email text</button>
     <p class="v3-form-note email-draft-note">This opens a draft to <a href="mailto:${contactEmail}">${contactEmail}</a>. You send it from your email app.</p>`}<p class="v3-form-note">No passwords or customer data. <a href="/privacy">Privacy</a></p></div>
   </form>
   <p data-enquiry-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1" ${compact?'':'id="contact-status"'}></p>
+  ${directDelivery&&process.env.SITES_PRIVATE_PREVIEW!=='1'?`<p class="v3-form-note">You can also <a href="mailto:${contactEmail}">email me instead</a>.</p>`:''}
   ${directDelivery?'<noscript><p>You need JavaScript to send the form directly.</p></noscript>':'<noscript><p>Use the email link above and send your message from your email app.</p></noscript>'}
  </section>`;
 }

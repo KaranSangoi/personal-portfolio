@@ -91,7 +91,7 @@
     event.preventDefault();
     if (submit.disabled || !form.reportValidity()) return;
     const values = Object.fromEntries(fields.map(field => [field, form.elements[field].value.trim()]));
-    if (values.name.length < 2 || values.message.length < 8 || !choices.has(values.topic)) {
+    if (values.name.length < 2 || values.message.length < 10 || !choices.has(values.topic)) {
       show('error','Please add your name, choose a topic and tell me a little more about what you need.',true);
       return;
     }
@@ -121,7 +121,7 @@
         requestKey='';
         form.reset();
         if (choices.has(topic)) form.elements.topic.value=topic;
-        show('success',result.delivery==='preview'?'Test enquiry recorded in the private preview. No email was sent.':'Thanks. Your message has been received.',true);
+        show('success',result.delivery==='preview'?'Test enquiry recorded in the private preview. No email was sent.':'Thanks. Your enquiry was sent.',true);
       } else if (response.status === 429) {
         show('error','Too many attempts. Please wait a little and try again. Your message is still here.',true);
       } else if (response.status === 400 || response.status === 422) {
