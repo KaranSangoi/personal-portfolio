@@ -24,3 +24,9 @@ The public UI only offers direct delivery after the three provider settings
 are present and CONTACT_DELIVERY_VERIFIED=1 is set following an end-to-end
 owner-owned inbox receipt check. SITES_PRIVATE_PREVIEW=1 is for the
 separate restricted review deployment only; never set it on production.
+
+The disabled production adapter currently lives at contact/vercel-contact.mjs
+so Vercel does not create an unused public API endpoint. Once delivery is
+configured and verified, add api/contact.mjs as a deployment-only entrypoint:
+
+    export { default } from '../contact/vercel-contact.mjs';

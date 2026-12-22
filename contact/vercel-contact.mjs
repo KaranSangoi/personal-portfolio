@@ -1,4 +1,4 @@
-import {createContact, safeEmail, TOPICS} from '../contact/contact-core.mjs';
+import {createContact, safeEmail, TOPICS} from './contact-core.mjs';
 
 function configuredSender(from) {
   if (typeof from!=='string' || from.length>300 || /[\r\n]/.test(from)) return false;
