@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.100
+Test payment confirmed. No real charge.
+
+2
+00:00:02.100 --> 00:00:05.000
+Sign-in initially fails in the test build.
+
+3
+00:00:05.000 --> 00:00:08.400
+Sign-in succeeds with the test account.
+
+4
+00:00:08.400 --> 00:00:12.600
+Run a test payment.
+
+5
+00:00:12.600 --> 00:00:16.800
+Signup and test checkout both confirmed.

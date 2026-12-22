@@ -11,7 +11,7 @@ assert(pages.filter(p=>p.startsWith('/blog/')).length>=6);
 let refs=0;
 for(const page of [...pages,'/404']){
  const html=read(file(page));
- assert.equal(html.match(/<h1>/g)?.length,1,page);
+ assert.equal(html.match(/<h1(?:\s[^>]*)?>/g)?.length,1,page);
  assert(html.includes('name="description"'),page);
  if(page!='/404')assert(html.includes('rel="canonical" href="'+base+page+'"'));
  for(const [,value] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
@@ -24,6 +24,17 @@ for(const page of [...pages,'/404']){
  }
 }
 new Script(read('static/ui.js'));
-assert(read('contact.html').includes('mailto:hello@imkaransangoi.com'));
+new Script(read('static/revamp.js'));
+new Script(read('static/life.js'));
+new Script(read('static/workflow.js'));
+assert(read('index.html').includes('class="revamp kinetic"'));
+assert(existsSync('dist/static/showcase/home-hero-small.webp'));
+const contact=read('contact.html');
+assert(contact.includes('action="/api/contact"')||contact.includes('data-email-draft'));
+if(contact.includes('data-email-draft')){
+ assert(contact.includes('mailto:hello@imkaransangoi.com'));
+ assert(!contact.includes('action="/api/contact"'));
+}
+for(const name of ['name','email','topic','message','website'])assert(read('contact.html').includes('name="'+name+'"'),name);
 assert(read('static/theme.css').includes('prefers-reduced-motion'));
 console.log(pages.length+' canonical pages, 404 and '+refs+' same-site references verified.');

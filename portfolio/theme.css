@@ -109,3 +109,5 @@ header{gap:9px}.brand,.btn.alt{white-space:nowrap}.btn.alt{padding:0 12px}
 #menu{width:28px}.brand{gap:6px;font-size:16px}.brand svg{width:21px}
 .intro .bar{gap:15px}.intro .btn{padding:0 14px;gap:8px;font-size:14px}.intro .text{gap:5px}
 }
+
+.case-capture img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:9px}.case-capture figcaption{font-size:14px;color:var(--mid);margin-top:8px}

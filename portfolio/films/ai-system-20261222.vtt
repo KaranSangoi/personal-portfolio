@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.702
+Order #18: one quantity needs a check.
+
+2
+00:00:02.702 --> 00:00:03.860
+The invoice quantity changes from 14 to 18.
+
+3
+00:00:03.860 --> 00:00:06.053
+Run the check. Brackets: 14 ordered, 18 invoiced.
+
+4
+00:00:06.053 --> 00:00:09.645
+A person reviews the flagged line.
+
+5
+00:00:09.645 --> 00:00:11.121
+Download the review CSV. No order is sent.

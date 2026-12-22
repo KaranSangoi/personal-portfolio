@@ -77,18 +77,3 @@ try{
     }
   }
 }catch{if(one('#stats'))one('#stats').disabled=true}
-const draft=one('#draft');
-if(draft){
-  const status=one('#status'),address='hello@imkaransangoi.com';
-  one('#copy').onclick=async()=>{
-    try{await navigator.clipboard.writeText(address);one('#copy').textContent='Email copied'}
-    catch{one('#copy').textContent='Select the address to copy'}
-  };
-  draft.onsubmit=e=>{
-    e.preventDefault();
-    const data=new FormData(draft),subject=data.get('topic').trim(),body=data.get('body').trim();
-    if(!subject||!body){status.textContent='Please add a subject and a message.';return}
-    status.textContent='Send the draft from your email app. If it didn’t open, copy your message and email '+address+'.';
-    location.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
-  }
-}
