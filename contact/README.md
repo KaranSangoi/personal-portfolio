@@ -8,6 +8,7 @@ The public default remains the email-draft flow until there is confirmed inbox r
 - CONTACT_SMTP_USER: full existing mailbox address. This is also the sole From address and envelope sender.
 - CONTACT_SMTP_PASSWORD: mailbox credential; store only as a Vercel Secret for the exact tested environment. Never include it in chat, URLs, code, logs or public build variables.
 - CONTACT_TO: fixed owner-authorized recipient. The visitor only supplies Reply-To, alongside plain text for the recipient. No attachments or auto-reply.
+- CONTACT_CC: optional fixed private mailbox, not derived from visitor input. This authenticated best-effort copy is sent only after primary SMTP acceptance, with the same Message-ID and one fixed CC envelope recipient. Failures leave the primary response unchanged and log only an accepted/unavailable/deadline status. No automatic retries and no inbox-delivery claim from SMTP acceptance. Generic forwarding is unchanged; two successful delivery routes can create two copies.
 - CONTACT_ALLOWED_ORIGIN: exact HTTPS origin, no slash.
 - CONTACT_SMOKE_TOKEN: temporary random secret (at least 32 characters); environment-specific. Allows a specifically authorized synthetic POST with the x-contact-smoke header while the public UI stays in draft-only mode. Never send token in URLs or set it in browser bundles.
 - CONTACT_DELIVERY_VERIFIED: leave unset or 0 until one synthetic receipt and the shared rate limit are verified. Then set to 1 for the intended production environment and redeploy. Remove temporary smoke token.
