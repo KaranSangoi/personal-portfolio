@@ -11,6 +11,7 @@ const offers = [
  { id:'launch', count:'03', action:'Get my app live', name:'Websites & SaaS development', pain:'It works in the preview. It breaks when people use it.', desc:'Fix the last mile of an AI-built website or app, from broken login to a real production release.', icon:'<path d="M8 6h8l4 4v8H4V10zM8 6v5h8V6M8 18v-3h8v3"/>' }
 ];
 const projects = [
+ {id:'seo-generator', height:640, group:'software', name:'SEO Page Generator', tag:'AI automation · My own build', note:'Turns one spreadsheet into written, checked and published WordPress location pages. In use on live client websites.', href:'/work/seo-page-generator', alt:'Illustration of the SEO Page Generator: spreadsheet rows on the left, published location pages on the right'},
  {id:'purista', height:778, name:'Purista Agro', tag:'Website · Meta Ads', note:'Animated strawberry storefront preview. Website and Meta Ads work.', href:'https://puristagro.com/', alt:'Purista Agro animated strawberry storefront preview, not the live checkout'},
  {id:'physiosthanak', height:670, name:'PhysioSthanak', tag:'Website · Google Ads', note:'Treatment pages and a clearer path to contact the clinic.', href:'/work/physiosthanak', alt:'Public PhysioSthanak clinic website'},
  {id:'btru', height:656, name:'btrU', tag:'Frontend development', note:'Frontend contribution as part of the product team.', href:'https://btru.ai/', alt:'Public btrU website'},
@@ -19,9 +20,9 @@ const projects = [
 ];
 function showcase({arrow,compact=false}){
  return `<div class="k-gallery" data-gallery>
-  <div class="k-gallery-controls" hidden><div class="k-gallery-filter" aria-label="Filter selected work"><button type="button" data-work-filter="all" aria-pressed="true">All work</button><button type="button" data-work-filter="web" aria-pressed="false">Websites &amp; ads</button><button type="button" data-work-filter="software" aria-pressed="false">Software work</button></div><p class="k-gallery-count" aria-live="polite">5 projects</p></div>
+  <div class="k-gallery-controls" hidden><div class="k-gallery-filter" aria-label="Filter selected work"><button type="button" data-work-filter="all" aria-pressed="true">All work</button><button type="button" data-work-filter="web" aria-pressed="false">Websites &amp; ads</button><button type="button" data-work-filter="software" aria-pressed="false">Software work</button></div><p class="k-gallery-count" aria-live="polite">${projects.length} projects</p></div>
   <div class="v-showcase ${compact?'v-showcase-compact':''}">
- ${projects.map((project,i)=>`<article class="v-project v-${project.id}" data-motion-item data-work-category="${i<2?'web':'software'}" aria-labelledby="work-${project.id}">
+ ${projects.map((project,i)=>`<article class="v-project v-${project.id}" data-motion-item data-work-category="${project.group??(['purista','physiosthanak'].includes(project.id)?'web':'software')}" aria-labelledby="work-${project.id}">
   <figure class="v-art">
    ${existsSync('portfolio/showcase/'+project.id+'.webp')?`<img src="/static/showcase/${project.id}.webp" width="1328" height="${project.height}" alt="${project.alt}" ${i===0&&!compact?'fetchpriority="high"':'loading="lazy"'} decoding="async">`:`<div class="v-no-capture"><span>PROJECT CREDIT</span><strong>${project.name}</strong></div>`}
   </figure>
@@ -56,7 +57,7 @@ export function refreshedRoutes({page,button,arrow,down,cards,quote}){
    </nav>
   </section>
   ${casesBlock('home')}
-  <section id="work" class="r-section v-work v3-work k-work"><div class="r-section-head v-section-split"><div><div class="r-kicker">Proof of work</div><h2>See what I’ve worked on.</h2></div><p class="r-lead">Real project visuals with my role on each one.</p></div>
+  <section id="work" class="r-section v-work v3-work k-work"><div class="r-section-head v-section-split"><div><div class="r-kicker">Proof of work</div><h2>See what I’ve worked on.</h2></div><p class="r-lead">What each project is, and my part in it.</p></div>
    ${showcase({arrow,compact:true})}
   </section>
   ${routineBlock('#enquiry',arrow)}
@@ -72,7 +73,7 @@ export function refreshedRoutes({page,button,arrow,down,cards,quote}){
   const proof=`<aside class="s-proof" aria-label="Relevant proof">
    ${p.image?`<img src="/static/showcase/${p.image}.webp" width="1328" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async">`:''}
    <div class="s-proof-copy"><div class="r-kicker">${p.kicker}</div><h3>${p.title}</h3><p>${p.body}</p>${button(p.label,p.href)}
-    ${p.extra?`<div class="s-related"><p>${p.extra}</p>${button('See the related project',p.extraHref)}</div>`:''}
+    ${p.extra?`<div class="s-related"><p>${p.extra}</p>${button(p.extraLabel??'See the related project',p.extraHref)}</div>`:''}
    </div>
   </aside>`;
   page(links[id],o.title,o.description,`

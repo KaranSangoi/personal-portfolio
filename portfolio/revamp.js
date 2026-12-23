@@ -13,6 +13,14 @@
   }
   for(const film of document.querySelectorAll('.service-film')){
     const video=film.querySelector('video');
+    const start=film.querySelector('[data-film-start]');
+    if(start){
+      // One clear play button first; the player's own controls appear once it starts.
+      start.hidden=false;
+      video.controls=false;
+      start.addEventListener('click',()=>{video.play().catch(()=>{});video.focus({preventScroll:true});});
+      video.addEventListener('play',()=>{start.hidden=true;video.controls=true;});
+    }
     for(const button of film.querySelectorAll('[data-film-chapter]')){
       button.hidden=false;
       button.previousElementSibling.hidden=true;

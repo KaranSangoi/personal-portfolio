@@ -6,6 +6,7 @@ import path from 'node:path';
 import {refreshedRoutes} from './conversion.mjs';
 import {aiIntegration} from './ai-integration.mjs';
 import {physioCase} from './physio-case.mjs';
+import {seoGeneratorCase} from './seo-generator-case.mjs';
 const write=(name,body)=>{
  const file=path.join('dist',name);
  fs.mkdirSync(path.dirname(file),{recursive:true});
@@ -70,6 +71,7 @@ const cards=`<div class="grid">${work.map(([slug,h,label,d],i)=>`<a class="proje
 const quote=`<figure class="quote"><blockquote>“He first took a complete brief of our requirements &amp; problems, studied the same and then offered the options available &amp; also guided us with the best possible one based on our priorities, urgency of delivery &amp; budget.”</blockquote><figcaption>Saloni &nbsp; / &nbsp; Happy Invites Video Invitation</figcaption></figure>`;
 refreshedRoutes({page,button,arrow,down,cards,quote});
 page('/work/order-check','Supplier order check demo','Try checking a sample supplier order against invoiced quantities and download a review CSV. Nothing is sent.',orderDemo);
+page('/work/seo-page-generator','SEO Page Generator','How I built an AI tool that turns one spreadsheet into written, checked and published WordPress location pages.',title('AI automation · My own build','SEO Page Generator','One spreadsheet in. A batch of location pages out, written, checked and published to WordPress.')+seoGeneratorCase({button}));
 work.forEach(([slug,h,label,lead,first,second,final],i)=>{
  const demo=[(fs.existsSync('portfolio/showcase/physiosthanak.webp')?`<figure class="case-capture"><img src="/static/showcase/physiosthanak.webp" width="1328" height="670" alt="Public PhysioSthanak clinic website" loading="lazy" decoding="async"><figcaption>PhysioSthanak’s public website. This visual does not show advertising results.</figcaption></figure>`:`<div class="project">${cover(0)}</div>`),`<div class="lab"><div class="eyebrow">Example · Client review</div><ul id="queue"></ul><div id="count" role="status"></div></div>`,`<div class="lab"><label for="demo" class="eyebrow">Sample enquiry</label><select id="demo"><option value="0">New request</option><option value="1">Duplicate request</option><option value="2">Email missing</option></select><ol id="steps" aria-live="polite"></ol></div>`][i];
  page('/work/'+slug,h,lead,title(label,h,lead,i===0?button('Visit website','https://physiosthanak.com/','btn'):button('Try the demo','#example','btn',down))+stripe('The problem',first)+stripe('My approach',second)+`<div id="example">${stripe('Explore it',final)}${demo}</div>${i===0?physioCase:''}<div class="section">${tile('Next project',work[(i+1)%3][1],'/work/'+work[(i+1)%3][0])}</div>`)

@@ -1,0 +1,164 @@
+{
+ "ai": [
+  {
+   "start": 0,
+   "text": "It's eight in the morning. An order lands in your inbox, and someone has to type it out again. Line by line."
+  },
+  {
+   "start": 7.17,
+   "text": "And if one number is wrong, you find out when the invoice arrives."
+  },
+  {
+   "start": 11.63,
+   "text": "Here's the same order, with AI doing the typing. It reads the email, pulls out each product and quantity, and checks them against the invoice."
+  },
+  {
+   "start": 20.77,
+   "text": "Brackets. Fourteen ordered, eighteen invoiced. It doesn't guess. It flags that line, and waits for a person."
+  },
+  {
+   "start": 27.67,
+   "text": "You check it, you approve it, and the clean file is ready. Nothing is sent without you."
+  },
+  {
+   "start": 33.3,
+   "text": "That's how Karan works. One task you repeat, connected to the tools you already use, and tested on the day it goes wrong. Tell him what you keep retyping.",
+   "end": 44.7
+  }
+ ],
+ "ads": [
+  {
+   "start": 0,
+   "text": "You ran ads last month. Google says you got clicks. Meta says you got clicks. Neither one tells you who paid."
+  },
+  {
+   "start": 7.27,
+   "text": "So start from the other end. Here are the paid jobs. Each one is traced back to its enquiry, and to the ad that brought it in."
+  },
+  {
+   "start": 15.47,
+   "text": "Three came from the boiler repair ad. One came from the winter offer. And one can't be traced, so it says unknown. No guessing."
+  },
+  {
+   "start": 23.6,
+   "text": "Now you can ask Claude or ChatGPT a plain question. Which ad brought in work? And get an answer built from your own records."
+  },
+  {
+   "start": 31.97,
+   "text": "It can suggest moving budget. But nothing changes until you approve it."
+  },
+  {
+   "start": 37.23,
+   "text": "Karan sets this up once, in your own accounts, and shows you how to use it. No monthly agency retainer required. Tell him what ads you run.",
+   "end": 48.2
+  }
+ ],
+ "launch": [
+  {
+   "start": 0,
+   "text": "Your app works. On your laptop. Then the first real customer tries to sign up."
+  },
+  {
+   "start": 5.43,
+   "text": "The sign-in link goes to the wrong address. The payment goes through, but the order still says unpaid. And they leave."
+  },
+  {
+   "start": 12.93,
+   "text": "Often, it's a setting, not the whole app. So Karan walks the path a customer takes, on the live link, and fixes each step that fails."
+  },
+  {
+   "start": 21.67,
+   "text": "Sign-in, working. A test payment, confirmed. The order, marked paid. And one customer can't see another customer's account."
+  },
+  {
+   "start": 30.07,
+   "text": "And if something goes wrong after launch, there's a way back to the last good version."
+  },
+  {
+   "start": 35.2,
+   "text": "Built it in Lovable, Bolt, or Replit? Bring it as it is. Tell Karan the exact step that breaks.",
+   "end": 42.93
+  }
+ ],
+ "web": [
+  {
+   "start": 0,
+   "text": "Someone nearby needs you today. They open your site on their phone, and they can't tell what to tap."
+  },
+  {
+   "start": 6.27,
+   "text": "The menu is full. The phone number isn't a link. The form is right at the bottom. So they go back, and call someone else."
+  },
+  {
+   "start": 14.13,
+   "text": "Here's the same visit, done properly. The service they searched for is the first thing they see."
+  },
+  {
+   "start": 20.3,
+   "text": "Then the area you cover. Then proof from a real job. Then one clear button."
+  },
+  {
+   "start": 25.4,
+   "text": "They send the request, they see it went through, and it lands in your inbox. Karan tests that whole path on a phone before launch."
+  },
+  {
+   "start": 33.67,
+   "text": "You keep the domain, the hosting, and the site. Send him your current link, and tell him what you wish more visitors did.",
+   "end": 42.43
+  }
+ ],
+ "agency": [
+  {
+   "start": 0,
+   "text": "The tech sends a quote for a new system. Then everyone gets busy, and nobody follows up."
+  },
+  {
+   "start": 5.87,
+   "text": "This is follow-up that runs on its own. First, a friendly text. Then an email. Then a reminder for the office to call."
+  },
+  {
+   "start": 13.77,
+   "text": "The moment the customer replies, the reminders stop. No awkward second nudge. The office takes over the conversation."
+  },
+  {
+   "start": 21.6,
+   "text": "If someone opts out, it stops. And messages only go out in the hours you agree."
+  },
+  {
+   "start": 27.3,
+   "text": "It's built for your heating and plumbing clients, under your agency's name. You stay the contact. The accounts stay with you or your client."
+  },
+  {
+   "start": 36.1,
+   "text": "There's a working demo on this page. Press play, reply as a customer, and watch what it does.",
+   "end": 43.53
+  }
+ ],
+ "seo": [
+  {
+   "start": 0,
+   "text": "A plumber covers forty towns, and wants a page for each one. By hand, that's forty rounds of writing, pasting, and checking."
+  },
+  {
+   "start": 8.23,
+   "text": "This is the page generator Karan built. It starts with one spreadsheet. The service, the town, and where each page belongs."
+  },
+  {
+   "start": 16.93,
+   "text": "It writes every section. The heading, the benefits, the questions people ask, and the map text. Then it checks its own work."
+  },
+  {
+   "start": 24.77,
+   "text": "Too short? It writes that part again. Same question as another page? It asks for a new one. Keyword used too often? Back it goes."
+  },
+  {
+   "start": 33.4,
+   "text": "Then it publishes straight to WordPress. Elementor, Divi, WPBakery, Avada, or the classic editor."
+  },
+  {
+   "start": 40.87,
+   "text": "It's used on live client websites. If your team builds the same thing again and again, Karan can build the tool that does it.",
+   "end": 49.97
+  }
+ ]
+}

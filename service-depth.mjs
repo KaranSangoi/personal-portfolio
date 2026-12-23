@@ -11,7 +11,7 @@ export const serviceDepth = {
    ['A required detail is missing','The record goes to review','Instead of inventing the missing field, the workflow labels the gap and shows the source submission.'],
    ['One of the tools is offline','The job pauses for retry','Your team can see what failed. A retry does not open a second customer record.']
   ],
-  proof:{kicker:'Working prototype',title:'Try the enquiry-routing example',body:'A small sample with fixed rules, not a live customer account. Watch a duplicate or incomplete enquiry take a different route from a clean one.',href:'/work/intake',label:'Try the prototype'},
+  proof:{kicker:'In use on live client websites',title:'SEO Page Generator',body:'I built this to take a repeated job off a team’s plate. It turns spreadsheet rows into location pages, checks its own writing and publishes to WordPress.',href:'/work/seo-page-generator',label:'Read the case study',image:'seo-generator',height:640,alt:'Illustration of the SEO Page Generator: spreadsheet rows on the left, published location pages on the right',extra:'Want something to click? The enquiry-routing prototype sends duplicate and incomplete enquiries to a person. It uses fixed rules and sample data.',extraHref:'/work/intake',extraLabel:'Try the prototype'},
   situations:[
    ['You copy form enquiries into a CRM','Map the right fields, check for duplicates, and keep the original source available for staff.'],
    ['Your weekly report takes several exports','Pull the signals you actually need into one view. If a source is missing, flag it instead of filling the gap with a guess.'],

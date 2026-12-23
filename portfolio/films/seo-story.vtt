@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.133 --> 00:00:03.973
+A plumber covers forty towns, and wants a page for each one.
+
+2
+00:00:03.973 --> 00:00:06.533
+By hand, that's forty rounds of writing,
+
+3
+00:00:06.533 --> 00:00:07.941
+pasting, and checking.
+
+4
+00:00:08.367 --> 00:00:11.034
+This is the page generator Karan built.
+
+5
+00:00:11.034 --> 00:00:14.043
+It starts with one spreadsheet. The service,
+
+6
+00:00:14.043 --> 00:00:16.642
+the town, and where each page belongs.
+
+7
+00:00:17.067 --> 00:00:20.166
+It writes every section. The heading, the benefits,
+
+8
+00:00:20.166 --> 00:00:22.780
+the questions people ask, and the map text.
+
+9
+00:00:22.780 --> 00:00:24.482
+Then it checks its own work.
+
+10
+00:00:24.900 --> 00:00:29.268
+Too short? It writes that part again. Same question as another page?
+
+11
+00:00:29.268 --> 00:00:33.123
+It asks for a new one. Keyword used too often? Back it goes.
+
+12
+00:00:33.533 --> 00:00:36.473
+Then it publishes straight to WordPress.
+
+13
+00:00:36.473 --> 00:00:40.588
+Elementor, Divi, WPBakery, Avada, or the classic editor.
+
+14
+00:00:41.000 --> 00:00:45.112
+It's used on live client websites. If your team builds the same thing
+
+15
+00:00:45.112 --> 00:00:48.390
+again and again, Karan can build the tool that does it.

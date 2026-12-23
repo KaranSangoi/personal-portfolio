@@ -34,48 +34,53 @@ export function enquiryForm({mode='other',compact=false,arrow='',label='Send mes
   ${directDelivery?'<noscript><p>You need JavaScript to send the form directly.</p></noscript>':'<noscript><p>Use the email link above and send your message from your email app.</p></noscript>'}
  </section>`;
 }
-const names={ai:'Five jobs AI could take off your plate',ads:'Five questions you could ask about your ads',launch:'Five checks before your first customer arrives',web:'Five things a visitor should be able to do',agency:'Five ways a quote can move forward'};
-const manifestPath=new URL('./portfolio/films/chapters.json',import.meta.url);
-const chapters=existsSync(manifestPath)?JSON.parse(readFileSync(manifestPath,'utf8')):{};
+const stories=JSON.parse(readFileSync(new URL('./portfolio/films/stories.json',import.meta.url),'utf8'));
 const outcomes={
- ai:{id:'supplier-order',title:'From supplier email to an order you can review.',lead:'Watch the working sample catch a mismatch, wait for a review, and make the CSV available. Then change the quantities and try it yourself.',cases:[
+ ai:{id:'supplier-order',title:'From supplier email to an order you can review.',lead:'See one repeated job handed to AI, and what happens when a number is wrong. Then try the check yourself.',cases:[
  ['Get a reply ready without sending it','Draft a reply from your current price list and hours. When there’s no answer in your own material, leave it for a person.'],
  ['Follow up without chasing someone twice','Check open quotes against the inbox before preparing a reply. Skip replies, opt-outs and quotes the team marked closed.'],
  ['Pull bookings and sales into one view','Match enquiries, bookings and sales only where there’s a shared reference. Leave the unmatched records separate for review.'],
  ['Make receipts easier to review','Pull supplier, date and amount into a list. Flag unreadable amounts or repeats. Your team checks it before anything goes into the books.']
  ]},
- ads:{id:'ads-to-job',title:'Which ad led to a paying job?',lead:'See an enquiry match a paid job, and what happens when another enquiry can’t be matched.',cases:[
+ ads:{id:'ads-to-job',title:'Which ad led to a paying job?',lead:'Follow five paid jobs back to the ads that brought them in, including one that can’t be traced.',cases:[
  ['Separate enquiries from paying jobs','See which clicks resulted in a request and which tied to completed work. Those aren’t the same number.'],
  ['Compare Google and Meta on the same terms','Put spend, enquiries and matched jobs side by side for the same period.'],
  ['Spot where your tracking stops','Flag records without a shared reference instead of assigning the sale to an ad on a hunch.'],
  ['Keep budget decisions in your hands','Review what the numbers suggest. Nothing spends more or changes a budget without your approval.']
  ]},
- launch:{id:'first-customer',title:'Let a first customer sign in and pay.',lead:'Watch a new customer get from the live link through sign-in and a test payment.',cases:[
+ launch:{id:'first-customer',title:'Let a first customer sign in and pay.',lead:'See what goes wrong for a first customer, and what gets tested before the next one arrives.',cases:[
  ['Check who can see what','A customer should see their own account, not someone else’s. Test it with two separate accounts.'],
  ['Finish the task on a phone','Test the whole flow, including validation messages, rather than judging the first screen.'],
  ['Check that payment updates the order','Go beyond the payment screen: verify it saves the correct status and a repeat does not create a second order.'],
  ['Release with a way back','Agree what counts as ready and keep a route back if something unexpected happens after launch.']
  ]}
 };
+const plain={
+ web:['Turn a phone visit into an enquiry.','The same visit twice: once on a site that loses people, once on a site that doesn’t.'],
+ agency:['Follow up until they reply. Then stop.','See what the shop’s customer gets, and when the office takes over.'],
+ seo:['From one spreadsheet to published pages.','See how it writes, checks and publishes a batch of location pages.']
+};
+// Seconds, rounded to match the player.
+const length=mode=>stories[mode].at(-1).end;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+// Narrated films. Captions and transcript come from the same script as the voice, in portfolio/films/stories.json.
 export function serviceFilm(mode){
- const outcome=outcomes[mode],base='/static/films/'+(mode==='ai'?'ai-system-20261222':mode+(outcome?'-outcome-20261222':''));
- const story=chapters[mode]?.filter(x=>x.title!=='Introduction'&&x.title!=='Wrap-up');
- if(!outcome&&story?.length!==5) throw new Error('Missing finished media chapters for '+mode);
- if(outcome&&(!story||story.length<3||story.length>8)) throw new Error('Missing outcome transcript for '+mode);
- const heading=outcome?.title??names[mode];
+ const outcome=outcomes[mode],story=stories[mode],base='/static/films/'+mode+'-story';
+ if(!story?.length) throw new Error('Missing film script for '+mode);
+ for(const kind of ['mp4','webp','vtt'])if(!existsSync(new URL('./portfolio/films/'+mode+'-story.'+kind,import.meta.url))) throw new Error('Missing film file: '+mode+'-story.'+kind);
+ const [heading,lead]=outcome?[outcome.title,outcome.lead]:plain[mode];
  return `<section class="service-film" id="example" aria-labelledby="film-title"><div class="service-film-copy"${outcome?` id="${outcome.id}"`:''}>
- <h2 id="film-title">${heading}</h2><p>${outcome?outcome.lead:'A silent walkthrough with example data. Nothing shown runs on your accounts.'}</p></div>
+ <h2 id="film-title">${heading}</h2><p>${lead}</p></div>
   <div class="film-player">
-   <video controls playsinline preload="none" width="1280" height="720" poster="${base}.webp" aria-label="${heading}">
-    <source src="${base}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="${base}.vtt">
-    This browser cannot play the video. The walkthrough is described on this page.
+   <video controls playsinline preload="none" width="1920" height="1080" poster="${base}.webp" aria-label="${heading}">
+    <source src="${base}.mp4" type="video/mp4"><track default kind="captions" srclang="en" label="English" src="${base}.vtt">
+    This browser cannot play the video. The full script is on this page.
    </video>
+   <button type="button" class="film-start" data-film-start hidden aria-label="Play video: ${heading}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Watch with sound, ${clock(length(mode))}</span></button>
   </div>
-  ${outcome?`<p class="film-note">${mode==='ai'?'Screen recording of the working demo, with sample data.':'Silent demo with example data.'}</p>${mode==='ai'?'<a class="r-action order-demo-link" href="/work/order-check">Try the supplier order check</a>':''}
-  <details class="film-transcript"><summary>Read what happens in the film</summary><ol>${story.map(({start,title})=>`<li><span class="film-stamp">${clock(start)}</span><p>${escape(title)}</p></li>`).join('')}</ol></details>
-  <section class="related-outcomes" aria-labelledby="related-outcomes-title"><h3 id="related-outcomes-title">Four other things this can help with</h3>
-  <ul>${outcome.cases.map(([h,p])=>`<li><strong>${h}</strong><p>${p}</p></li>`).join('')}</ul></section>`
-  : `<details class="film-transcript"><summary>Read the five examples and timestamps</summary><ol>${story.map(({start,title,summary})=>`<li><span class="film-stamp"><span data-film-time>${clock(start)}</span><button type="button" hidden data-film-chapter="${start}" aria-label="Play ${escape(title)} at ${clock(start)}">${clock(start)}</button></span><div><strong>${escape(title)}</strong><p>${escape(summary)}</p></div></li>`).join('')}</ol></details>`}
+  <p class="film-note">Animated example with made-up data. Narrated by an AI voice.</p>${mode==='ai'?'<a class="r-action order-demo-link" href="/work/order-check">Try the supplier order check</a>':''}
+  <details class="film-transcript"><summary>Read the script</summary><ol>${story.map(({start,text})=>`<li><span class="film-stamp"><span data-film-time>${clock(start)}</span><button type="button" hidden data-film-chapter="${start}" aria-label="Play from ${clock(start)}">${clock(start)}</button></span><p>${escape(text)}</p></li>`).join('')}</ol></details>
+  ${outcome?`<section class="related-outcomes" aria-labelledby="related-outcomes-title"><h3 id="related-outcomes-title">Four other things this can help with</h3>
+  <ul>${outcome.cases.map(([h,p])=>`<li><strong>${h}</strong><p>${p}</p></li>`).join('')}</ul></section>`:''}
  </section>`;
 }

@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.133 --> 00:00:05.138
+Your app works. On your laptop. Then the first real customer tries to sign up.
+
+2
+00:00:05.567 --> 00:00:08.193
+The sign-in link goes to the wrong address.
+
+3
+00:00:08.193 --> 00:00:11.736
+The payment goes through, but the order still says unpaid.
+
+4
+00:00:11.736 --> 00:00:12.653
+And they leave.
+
+5
+00:00:13.067 --> 00:00:15.673
+Often, it's a setting, not the whole app.
+
+6
+00:00:15.673 --> 00:00:18.280
+So Karan walks the path a customer takes,
+
+7
+00:00:18.280 --> 00:00:21.396
+on the live link, and fixes each step that fails.
+
+8
+00:00:21.800 --> 00:00:24.675
+Sign-in, working. A test payment, confirmed.
+
+9
+00:00:24.675 --> 00:00:29.772
+The order, marked paid. And one customer can't see another customer's account.
+
+10
+00:00:30.200 --> 00:00:32.476
+And if something goes wrong after launch,
+
+11
+00:00:32.476 --> 00:00:34.919
+there's a way back to the last good version.
+
+12
+00:00:35.333 --> 00:00:38.919
+Built it in Lovable, Bolt, or Replit? Bring it as it is.
+
+13
+00:00:38.919 --> 00:00:41.352
+Tell Karan the exact step that breaks.

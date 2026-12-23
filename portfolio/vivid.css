@@ -184,3 +184,16 @@ html.motion-paused *,html.motion-paused *:before,html.motion-paused *:after{anim
  .k-gallery-filter button{padding:8px;min-height:38px;font-size:12px}
  .k-gallery-count{font-size:12px}
 }
+
+/* SEO Page Generator: full-width lead project */
+.v-seo-generator{grid-column:1/-1}
+.k-work .v-seo-generator{--spot:#2b2f8f}
+.v-seo-generator .v-art{aspect-ratio:auto;height:auto}
+@media(max-width:760px){.v-seo-generator .v-project-info{grid-template-columns:minmax(0,1fr)}.v-seo-generator .v-project-link{grid-column:1;grid-row:4;justify-self:start}}
+/* Large play button over each narrated film */
+.revamp .film-player{position:relative}
+.revamp .film-start:not([hidden]){position:absolute;left:clamp(14px,2.6vw,34px);bottom:clamp(14px,2.6vw,34px);display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:10px 24px 10px 18px;border:0;border-radius:99px;background:#ff9b63;color:#1b191e;font:600 17px/1.2 var(--reader);cursor:pointer;box-shadow:0 10px 30px #0009}
+.revamp .film-start:hover{background:#ffb184}
+.revamp .film-start:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.revamp .film-start svg{width:26px;height:26px;fill:currentColor}
+@media(max-width:600px){.revamp .film-start:not([hidden]){min-height:46px;font-size:15px;padding:8px 18px 8px 13px;gap:8px;bottom:10px;left:10px}}
