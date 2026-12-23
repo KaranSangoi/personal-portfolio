@@ -38,10 +38,7 @@ for(const page of [...pages,'/404']){
 }
 new Script(read('static/ui.js'));
 new Script(read('static/revamp.js'));
-new Script(read('static/life.js'));
-new Script(read('static/workflow.js'));
-assert(read('index.html').includes('class="revamp kinetic"'));
-assert(existsSync('dist/static/showcase/home-hero-small.webp'));
+new Script(read('static/site.js'));
 const contact=read('contact.html');
 assert(contact.includes('action="/api/contact"')||contact.includes('data-email-draft'));
 if(contact.includes('data-email-draft')){
@@ -49,5 +46,5 @@ if(contact.includes('data-email-draft')){
  assert(!contact.includes('action="/api/contact"'));
 }
 for(const name of ['name','email','topic','message','website'])assert(read('contact.html').includes('name="'+name+'"'),name);
-assert(read('static/theme.css').includes('prefers-reduced-motion'));
+assert(read('static/site.css').includes('prefers-reduced-motion'));
 console.log(pages.length+' canonical pages, 404 and '+refs+' same-site references verified.');

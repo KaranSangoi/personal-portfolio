@@ -28,30 +28,15 @@ if(figure){
 const demo=one('#demo');
 if(demo){
   const flows=[
-    ['A new enquiry arrives','Find a matching record','Prepare a reply for review','Review queue · 1 draft'],
-    ['An enquiry arrives again','Match the previous reference','Attach the note to the original','Review queue · no duplicate'],
-    ['An email address is missing','Check required fields','Flag the missing detail','Needs attention · no reply']
+    ['A new enquiry arrives','Find a matching record','Prepare a reply for review','One draft, waiting for you'],
+    ['An enquiry arrives again','Match the previous reference','Attach the note to the original','No duplicate reply sent'],
+    ['An email address is missing','Check required fields','Flag the missing detail','A person looks at it. No reply sent.']
   ];
   function render(){
     const f=flows[Number(demo.value)];
     one('#steps').replaceChildren(...f.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
   }
   demo.onchange=render;render();
-}
-const list=one('#queue');
-if(list){
-  const state=['To review','To review','Approved'];
-  function paint(){
-    list.innerHTML='';
-    ['Homepage copy','Product photos','Launch checklist'].forEach((item,i)=>{
-      const li=document.createElement('li'),b=document.createElement('button');
-      b.textContent=state[i]==='Approved'?'Undo':'Approve';
-      b.setAttribute('aria-label',b.textContent+' '+item);
-      b.onclick=()=>{state[i]=state[i]==='Approved'?'To review':'Approved';paint();list.children[i].querySelector('button').focus()};
-      li.append(item,b);list.append(li);
-    });
-    one('#count').textContent=state.filter(s=>s==='Approved').length+' of 3 approved';
-  }paint()
 }
 const key='ks-stats';
 function loadStats(){

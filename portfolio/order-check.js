@@ -65,12 +65,12 @@
  const pending=()=>model?.rows.filter(x=>x.difference&&!x.reviewed).length??0;
  function render(){
   const diff=pending();count.textContent=diff?diff+' needs review':model.rows.some(x=>x.difference)?'Review complete':'All lines match';
-  count.dataset.clean=String(!diff);ref.textContent=model.ref+' · '+model.rows.length+(model.rows.length===1?' line':' lines');
+  count.dataset.clean=String(!diff);ref.textContent=model.ref+', '+model.rows.length+(model.rows.length===1?' line':' lines');
   download.disabled=Boolean(diff)||text.value!==checked;
   rowsEl.replaceChildren(...model.rows.map((row,i)=>{
    const article=node('article','order-row'+(row.difference?' is-difference':''));
    const labels=node('div');const shift=row.difference?Math.abs(row.difference)+(row.difference>0?' more invoiced':' fewer invoiced'):'Matches';
-   labels.append(node('strong','',row.item),node('span','order-row-state',row.reviewed?'Reviewed · '+shift:shift));article.append(labels);
+   labels.append(node('strong','',row.item),node('span','order-row-state',row.reviewed?'Reviewed, '+shift:shift));article.append(labels);
    const qty=node('dl');for(const [label,key] of [['Ordered','ordered'],['Invoiced','invoiced']]){const g=node('div');g.append(node('dt','',label),node('dd','',row[key]));qty.append(g);}article.append(qty);
    if(row.difference){
     const action=node('button','order-review-action',row.reviewed?'Undo review':'Mark reviewed');
