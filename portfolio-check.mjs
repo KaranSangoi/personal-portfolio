@@ -7,7 +7,20 @@ const base='https://imkaransangoi.com';
 const pages=Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g),m=>new URL(m[1]).pathname);
 const file=p=>p==='/'?'index.html':p.slice(1)+'.html';
 assert.equal(pages.length,new Set(pages).size);
-assert(pages.filter(p=>p.startsWith('/blog/')).length>=6);
+// Retired addresses must redirect to a page and section that exist, and must not be built.
+for(const {source,destination} of JSON.parse(readFileSync('vercel.json','utf8')).redirects){
+ const to=new URL(destination,base);
+ assert(existsSync('dist/'+file(to.pathname)),source+' -> '+destination);
+ if(to.hash)assert(read(file(to.pathname)).includes('id="'+to.hash.slice(1)+'"'),destination);
+ if(!source.includes(':'))assert(!existsSync('dist/'+file(source)),source+' is still built');
+}
+// Every page except the legal one needs a link from another page's own content, not only the menu or footer.
+{
+ const body=p=>read(file(p)).match(/<main[\s\S]*<\/main>/)[0];
+ for(const page of pages)if(page!=='/privacy'&&page!=='/')assert(pages.some(p=>p!==page&&new RegExp('href="'+page+'["#?]').test(body(p))),'No page links to '+page);
+}
+// Duplicate ids break links and labels.
+for(const page of pages){const ids=[...read(file(page)).matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,page+' repeats an id');}
 let refs=0;
 for(const page of [...pages,'/404']){
  const html=read(file(page));

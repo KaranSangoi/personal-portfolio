@@ -19,7 +19,10 @@
       start.hidden=false;
       video.controls=false;
       start.addEventListener('click',()=>{video.play().catch(()=>{});video.focus({preventScroll:true});});
-      video.addEventListener('play',()=>{start.hidden=true;video.controls=true;});
+      video.addEventListener('play',()=>{
+        start.hidden=true;video.controls=true;
+        for(const other of document.querySelectorAll('.service-film video'))if(other!==video)other.pause();
+      });
     }
     for(const button of film.querySelectorAll('[data-film-chapter]')){
       button.hidden=false;

@@ -11,7 +11,7 @@ export const serviceDepth = {
    ['A required detail is missing','The record goes to review','Instead of inventing the missing field, the workflow labels the gap and shows the source submission.'],
    ['One of the tools is offline','The job pauses for retry','Your team can see what failed. A retry does not open a second customer record.']
   ],
-  proof:{kicker:'In use on live client websites',title:'SEO Page Generator',body:'I built this to take a repeated job off a team’s plate. It turns spreadsheet rows into location pages, checks its own writing and publishes to WordPress.',href:'/work/seo-page-generator',label:'Read the case study',image:'seo-generator',height:640,alt:'Illustration of the SEO Page Generator: spreadsheet rows on the left, published location pages on the right',extra:'Want something to click? The enquiry-routing prototype sends duplicate and incomplete enquiries to a person. It uses fixed rules and sample data.',extraHref:'/work/intake',extraLabel:'Try the prototype'},
+  proof:{kicker:'In use on live client websites',title:'SEO Page Generator',body:'I built this to take a repeated job off a team’s plate. It turns spreadsheet rows into location pages, checks its own writing and publishes to WordPress.',href:'/work/seo-page-generator',label:'Read the case study',film:'seo'},
   situations:[
    ['You copy form enquiries into a CRM','Map the right fields, check for duplicates, and keep the original source available for staff.'],
    ['Your weekly report takes several exports','Pull the signals you actually need into one view. If a source is missing, flag it instead of filling the gap with a guess.'],
@@ -75,7 +75,7 @@ export const serviceDepth = {
    ['Stripe checkout opens but payment status is wrong','Test the complete payment path','Check test versus live settings, confirmations and webhooks. Avoid handling real card details in a troubleshooting brief.'],
    ['Deployment fails or exposes the wrong data','Check environment and access rules','Identify the release failure, test the agreed user permissions and keep a rollback path before going live.']
   ],
-  proof:{kicker:'Interactive app prototype',title:'Try the review queue',body:'Approve a sample item, check that the queue updates and reverse the decision. This is a working browser prototype, not a client deployment.',href:'/work/review-queue',label:'Try the prototype',image:'btru',height:656,alt:'Public btrU website',extra:'btrU is shown as credited frontend work, not as a product I built end to end.',extraHref:'/work#work-btru'},
+  proof:{kicker:'An app I built myself',title:'SEO Page Generator',body:'It has sign-in, a database, background jobs and publishing to WordPress. It’s in use on live client websites.',href:'/work/seo-page-generator',label:'Read the case study',image:'seo-generator',height:640,alt:'Illustration of the SEO Page Generator: spreadsheet rows on the left, published location pages on the right',extra:'I also worked on the btrU frontend as part of its product team. That’s credited work, not a product I built end to end.',extraHref:'/work#work-btru'},
   situations:[
    ['You built in Lovable, Bolt or Replit','I check the plan, source or export access and where the app can run before suggesting a move or rebuild.'],
    ['Something breaks at sign-in or checkout','Trace the broken route in test first. Check production credentials, access rules and Stripe event handling where the project uses it.'],

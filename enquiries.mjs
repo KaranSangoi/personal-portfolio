@@ -64,22 +64,29 @@ const plain={
 const length=mode=>stories[mode].at(-1).end;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 // Narrated films. Captions and transcript come from the same script as the voice, in portfolio/films/stories.json.
-export function serviceFilm(mode){
- const outcome=outcomes[mode],story=stories[mode],base='/static/films/'+mode+'-story';
+function player(mode,label){
+ const story=stories[mode],base='/static/films/'+mode+'-story';
  if(!story?.length) throw new Error('Missing film script for '+mode);
  for(const kind of ['mp4','webp','vtt'])if(!existsSync(new URL('./portfolio/films/'+mode+'-story.'+kind,import.meta.url))) throw new Error('Missing film file: '+mode+'-story.'+kind);
- const [heading,lead]=outcome?[outcome.title,outcome.lead]:plain[mode];
- return `<section class="service-film" id="example" aria-labelledby="film-title"><div class="service-film-copy"${outcome?` id="${outcome.id}"`:''}>
- <h2 id="film-title">${heading}</h2><p>${lead}</p></div>
-  <div class="film-player">
-   <video controls playsinline preload="none" width="1920" height="1080" poster="${base}.webp" aria-label="${heading}">
+ return `<div class="film-player">
+   <video controls playsinline preload="none" width="1920" height="1080" poster="${base}.webp" aria-label="${label}">
     <source src="${base}.mp4" type="video/mp4"><track default kind="captions" srclang="en" label="English" src="${base}.vtt">
     This browser cannot play the video. The full script is on this page.
    </video>
-   <button type="button" class="film-start" data-film-start hidden aria-label="Play video: ${heading}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Watch with sound, ${clock(length(mode))}</span></button>
+   <button type="button" class="film-start" data-film-start hidden aria-label="Play video: ${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Watch with sound, ${clock(length(mode))}</span></button>
   </div>
-  <p class="film-note">Animated example with made-up data. Narrated by an AI voice.</p>${mode==='ai'?'<a class="r-action order-demo-link" href="/work/order-check">Try the supplier order check</a>':''}
-  <details class="film-transcript"><summary>Read the script</summary><ol>${story.map(({start,text})=>`<li><span class="film-stamp"><span data-film-time>${clock(start)}</span><button type="button" hidden data-film-chapter="${start}" aria-label="Play from ${clock(start)}">${clock(start)}</button></span><p>${escape(text)}</p></li>`).join('')}</ol></details>
+  <p class="film-note">Animated example with made-up data. Narrated by an AI voice.</p>`;
+}
+const transcript=mode=>`<details class="film-transcript"><summary>Read the script</summary><ol>${stories[mode].map(({start,text})=>`<li><span class="film-stamp"><span data-film-time>${clock(start)}</span><button type="button" hidden data-film-chapter="${start}" aria-label="Play from ${clock(start)}">${clock(start)}</button></span><p>${escape(text)}</p></li>`).join('')}</ol></details>`;
+// The same film inside another page's section, without its own heading.
+export const filmEmbed=mode=>`<div class="service-film film-embed">${player(mode,(outcomes[mode]?.title??plain[mode][0]))}${transcript(mode)}</div>`;
+export function serviceFilm(mode){
+ const outcome=outcomes[mode];
+ const [heading,lead]=outcome?[outcome.title,outcome.lead]:plain[mode];
+ return `<section class="service-film" id="example" aria-labelledby="film-title"><div class="service-film-copy"${outcome?` id="${outcome.id}"`:''}>
+ <h2 id="film-title">${heading}</h2><p>${lead}</p></div>
+  ${player(mode,heading)}${mode==='ai'?'<a class="r-action order-demo-link" href="#try">Try it yourself</a>':''}
+  ${transcript(mode)}
   ${outcome?`<section class="related-outcomes" aria-labelledby="related-outcomes-title"><h3 id="related-outcomes-title">Four other things this can help with</h3>
   <ul>${outcome.cases.map(([h,p])=>`<li><strong>${h}</strong><p>${p}</p></li>`).join('')}</ul></section>`:''}
  </section>`;

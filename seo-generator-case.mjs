@@ -1,6 +1,7 @@
 import {serviceFilm} from './enquiries.mjs';
+import {siteLinks} from './site-links.mjs';
 // Case study for the SEO Page Generator. Facts come from the app's own code: page types, supported builders and checks.
-export const seoGeneratorCase=({button})=>`${serviceFilm('seo')}
+export const seoGeneratorCase=({button,arrow})=>`${serviceFilm('seo')}
  <section class="p-case" aria-labelledby="seo-numbers">
   <div class="r-kicker">In numbers</div>
   <h2 id="seo-numbers">Built from doing the job by hand.</h2>
@@ -28,4 +29,5 @@ export const seoGeneratorCase=({button})=>`${serviceFilm('seo')}
   <p>The tool does the repeated writing and publishing. A person chooses the towns and services, checks the live page and finishes the images. I don’t promise rankings from it.</p>
   <p><strong>Built with:</strong> Next.js, TypeScript, PostgreSQL, AI writing and the WordPress API.</p>
  </section>
- <section class="r-cta" aria-labelledby="r-cta"><div><h2 id="r-cta">What does your team rebuild every month?</h2><p>Tell me the job and how you do it now. No passwords or client data needed.</p></div>${button('Tell me about it','/contact?project=ai','r-action')}</section>`;
+ <section class="r-cta" aria-labelledby="r-cta"><div><h2 id="r-cta">What does your team rebuild every month?</h2><p>Tell me the job and how you do it now. No passwords or client data needed.</p></div>${button('Tell me about it','/contact?project=ai','r-action')}</section>
+ ${siteLinks('seo',arrow)}`;

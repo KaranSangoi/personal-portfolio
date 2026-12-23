@@ -1,11 +1,11 @@
-.order-demo{max-width:1140px;margin:0 auto;padding:clamp(24px,4vw,62px) 0 18px;color:#f7f0e8}
-.order-intro{max-width:760px}.order-back{font-size:14px;color:#e6d3c2;margin-right:13px;text-underline-offset:4px}.order-badge{display:inline-flex;border-radius:20px;padding:2px 10px;background:#342b28;color:#ffcb9d;font-size:12px;font-weight:650}
-.revamp .order-intro h1{font-size:clamp(36px,5.9vw,76px);margin:12px 0 6px;line-height:1.08}.order-intro p{margin:0;color:#e4d5cb;max-width:43ch}
+.order-demo{padding:clamp(37px,6vw,76px) 0;color:#f7f0e8;border-top:1px solid #ffffff24}
+.order-intro{max-width:760px}
+.revamp .order-intro h2{font-size:clamp(28px,3.9vw,53px);margin:0 0 8px;line-height:1.16;font-weight:600}.order-intro p{margin:0;color:#e4d5cb;max-width:43ch}
 .order-board{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:18px;margin-top:clamp(21px,3vw,34px);align-items:start}
 .order-board section{padding:clamp(14px,2.4vw,26px);border-radius:19px;color:#2b2221;background:#f7efdf;border:1px solid #fdf5eb}
 .order-board section.order-input{background:#2a2430;border-color:#534652;color:#fff4ec}
 .order-board section header{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
-.order-board h2{font-size:clamp(24px,3vw,38px);margin:1px 0 5px;line-height:1.1}.order-kicker{font-size:11px;letter-spacing:.07em;color:#705954;font-weight:700}.order-input .order-kicker{color:#f0af89}
+.order-board h4{font-size:clamp(24px,3vw,38px);margin:1px 0 5px;line-height:1.1}.order-kicker{font-size:11px;letter-spacing:.07em;color:#705954;font-weight:700}.order-input .order-kicker{color:#f0af89}
 .order-count{border-radius:20px;padding:4px 11px;background:#ffd6ad;color:#4a270d;font-size:13px;font-weight:700;white-space:nowrap}.order-count[data-clean=true]{background:#d2edc2;color:#203923}
 .order-ref{margin:5px 0 10px;font-size:13px;color:#604b45}
 .order-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;align-items:center;padding:11px 12px;margin-bottom:6px;border:1px solid #cbbdaf;border-radius:10px;background:#fffaf2}
@@ -20,6 +20,10 @@
 #order-format{font-size:12px;color:#ded1db;margin:7px 0}
 .order-input-buttons{display:flex;gap:7px;flex-wrap:wrap}.order-input-buttons button+button{border:1px solid #a78e9d}
 .order-status{min-height:1.5em;color:#d6f0c6;font-size:14px;margin:9px 0 0}.order-status[data-kind=error]{color:#ffc2ad}
-@media(max-width:720px){.order-board{grid-template-columns:minmax(0,1fr);gap:13px}.order-row{padding:8px 10px}.order-board h2{margin-top:0}}
+@media(max-width:720px){.order-board{grid-template-columns:minmax(0,1fr);gap:13px}.order-row{padding:8px 10px}.order-board h4{margin-top:0}}
 
 .order-board section header{min-height:0;z-index:auto;position:static}
+
+.revamp .try-name{font-size:clamp(21px,2.5vw,32px);line-height:1.2;margin:clamp(28px,4vw,48px) 0 4px;scroll-margin-top:24px}.try-lead{margin:0;color:#e4d5cb}
+.order-demo .try-lead+.order-board,.order-demo .lab{margin-top:18px}.revamp .order-demo .lab{margin-bottom:0;padding:clamp(16px,2.6vw,30px)}
+.order-board section.order-input header{display:block}.revamp .order-board h4{font-weight:600}

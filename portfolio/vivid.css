@@ -197,3 +197,17 @@ html.motion-paused *,html.motion-paused *:before,html.motion-paused *:after{anim
 .revamp .film-start:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .revamp .film-start svg{width:26px;height:26px;fill:currentColor}
 @media(max-width:600px){.revamp .film-start:not([hidden]){min-height:46px;font-size:15px;padding:8px 18px 8px 13px;gap:8px;bottom:10px;left:10px}}
+/* Links between pages */
+.revamp .site-links{border-top:1px solid #ffffff24;padding:clamp(32px,5vw,64px) 0}
+.revamp .site-links h2{font-size:clamp(22px,2.5vw,32px);line-height:1.2;font-weight:600;margin:0 0 16px}
+.revamp .site-links ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.revamp .site-links a{display:block;height:100%;padding:18px 20px;border:1px solid #ffffff2b;border-radius:12px;background:#1b1a20;color:#fff7ed}
+.revamp .site-links a:hover{border-color:#ff9b63}
+.revamp .site-links a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.revamp .site-links strong{display:flex;justify-content:space-between;align-items:start;gap:12px;font-size:18px;line-height:1.3}
+.revamp .site-links svg{width:17px;height:17px;flex:none;margin-top:3px;color:#ff9b63}
+.revamp .site-links span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:#d6d1d9}
+.revamp .home-about{margin:clamp(26px,4vw,48px) 0;color:#d6d1d9}
+.revamp :is(.home-about,.v-work-intro .r-lead) a{color:#fff7ed;text-decoration:underline;text-underline-offset:4px}
+.revamp .service-film.film-embed{padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) 0;border:0}
+.revamp .film-embed .film-transcript{border:0;padding-bottom:0}

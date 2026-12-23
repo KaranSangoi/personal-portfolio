@@ -1,5 +1,6 @@
 import { buyerIntent, decisionBlock } from './buyer-intent.mjs';
 import { enquiryForm, serviceFilm } from './enquiries.mjs';
+import {siteLinks} from './site-links.mjs';
 // The /ai-integration partner page for agencies. Built by portfolio.mjs with the site's own header and footer.
 // Styles for the parts unique to this page live in portfolio/ai-integration.css.
 export function aiIntegration({button, arrow, down}){
@@ -67,5 +68,6 @@ ${decisionBlock('agency')}
 <div class="ai-faq">${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 
 <section class="ai-close"><h2>Have a client in mind<i>?</i></h2><p>Send me the client’s trade and the tools they use, and I’ll reply with what I’d build.</p>
-<div class="bar">${button('Tell me about your client','/contact?project=ai','btn')}${button('Try the demo first','/ai-integration/demo')}</div></section></article>`;
+<div class="bar">${button('Tell me about your client','/contact?project=ai','btn')}${button('Try the demo first','/ai-integration/demo')}</div></section>
+${siteLinks('agency',arrow)}</article>`;
 }

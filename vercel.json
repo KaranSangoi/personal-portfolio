@@ -23,7 +23,37 @@
     },
     {
       "source": "/insights",
-      "destination": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/Unlocking-the-Power-of-Automation-in-Online-Coaching",
+      "destination": "/automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/busting-myths-automation-online-coaching",
+      "destination": "/automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work/order-check",
+      "destination": "/automation#try-order",
+      "permanent": true
+    },
+    {
+      "source": "/work/intake",
+      "destination": "/automation#try-enquiry",
+      "permanent": true
+    },
+    {
+      "source": "/work/review-queue",
+      "destination": "/work",
       "permanent": true
     }
   ],

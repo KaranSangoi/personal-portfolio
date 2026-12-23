@@ -1,5 +1,7 @@
 import { buyerIntent, decisionBlock, casesBlock, routineBlock } from './buyer-intent.mjs';
-import { enquiryForm, serviceFilm, directDelivery } from './enquiries.mjs';
+import { enquiryForm, serviceFilm, filmEmbed, directDelivery } from './enquiries.mjs';
+import {tryDemos} from './order-check.mjs';
+import {siteLinks} from './site-links.mjs';
 // Revamped customer journeys. The separate agency-partner route is intentionally untouched.
 import {existsSync} from 'node:fs';
 import {serviceDepth} from './service-depth.mjs';
@@ -41,7 +43,7 @@ const guides={
  launch:{title:'Launch Your AI-Built Website or SaaS App',description:'Get hands-on help launching your vibe-coded website or SaaS. Fix login, Stripe, databases and deployment.'},
  web:{title:'Business Website Design and Development',description:'Responsive websites that help visitors find what they need and take the next step. Build a new site or prepare your existing site to launch.'}
 };
-export function refreshedRoutes({page,button,arrow,down,cards,quote}){
+export function refreshedRoutes({page,button,arrow,down}){
  const compactAction = (label,url)=>`<a href="${url}" class="r-action">${label}${arrow}</a>`;
  const minor = (label,url)=>`<a href="${url}" class="r-minor">${label}${down}</a>`;
  const feedback = (prompt,url,label='Show me what’s stuck')=>`<section class="r-cta" aria-labelledby="r-cta"><div><div class="r-kicker">Start with one problem</div><h2 id="r-cta">${prompt}</h2><p>A few lines are enough. No passwords, client data or calendar booking needed.</p></div>${compactAction(label,url)}</section>`;
@@ -53,7 +55,7 @@ export function refreshedRoutes({page,button,arrow,down,cards,quote}){
     </div>${enquiryForm({mode:'ai',compact:true,arrow,label:'Tell me what eats up your time'})}</div>
    <nav class="home-paths" aria-label="Services">
     <a class="home-path-primary" href="/automation"><strong>Explore AI integration</strong>${arrow}</a>
-    <div class="home-path-secondary"><a href="/ads-ai-setup">Understand my ads${arrow}</a><a href="/software">Get my app live${arrow}</a></div>
+    <div class="home-path-secondary"><a href="/ads-ai-setup">Understand my ads${arrow}</a><a href="/software">Get my app live${arrow}</a><a href="/websites">Fix my website${arrow}</a></div>
    </nav>
   </section>
   ${casesBlock('home')}
@@ -61,17 +63,17 @@ export function refreshedRoutes({page,button,arrow,down,cards,quote}){
    ${showcase({arrow,compact:true})}
   </section>
   ${routineBlock('#enquiry',arrow)}
+  <p class="home-about">I’m Karan, a software engineer in Mumbai. You’d work with me directly. <a href="/about">More about me</a></p>
  `,true);
- page('/work','Selected Software, Websites & AI Projects','Explore product, website and growth work by Karan Sangoi, alongside interactive prototypes with clearly labelled sample data.',`
-  <section class="v-work-intro r-section"><div class="r-kicker">Portfolio</div><h1>Selected software,<br>websites &amp; AI projects.</h1><p class="r-lead">A closer look at the actual projects, what I worked on, and a couple of prototypes you can try.</p></section>
+ page('/work','Selected Software, Websites & AI Projects','Explore software, website and ads projects by Karan Sangoi, with his part in each one.',`
+  <section class="v-work-intro r-section"><div class="r-kicker">Portfolio</div><h1>Selected software,<br>websites &amp; AI projects.</h1><p class="r-lead">What each project is, and my part in it. Want something to click? <a href="/automation#try">Try two small demos</a>.</p></section>
   <section class="r-section v-work k-work" aria-label="Featured projects">${showcase({arrow})}</section>
-  <section class="r-section v-demos"><div class="r-section-head"><div class="r-kicker">Play with an example</div><h2>Working prototypes.</h2></div>${cards}</section>
   ${feedback('Tell me what you’re building.','/contact')}
  `,true);
  Object.entries(guides).forEach(([id,o])=>{
   const e=serviceDepth[id],p=e.proof,b=buyerIntent[id];
   const proof=`<aside class="s-proof" aria-label="Relevant proof">
-   ${p.image?`<img src="/static/showcase/${p.image}.webp" width="1328" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async">`:''}
+   ${p.film?filmEmbed(p.film):''}${p.image?`<img src="/static/showcase/${p.image}.webp" width="1328" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async">`:''}
    <div class="s-proof-copy"><div class="r-kicker">${p.kicker}</div><h3>${p.title}</h3><p>${p.body}</p>${button(p.label,p.href)}
     ${p.extra?`<div class="s-related"><p>${p.extra}</p>${button(p.extraLabel??'See the related project',p.extraHref)}</div>`:''}
    </div>
@@ -83,6 +85,7 @@ export function refreshedRoutes({page,button,arrow,down,cards,quote}){
      ${enquiryForm({mode:id,compact:true,arrow,label:b.action})}
     </section>
     ${serviceFilm(id)}
+    ${id==='ai'?tryDemos:''}
     ${decisionBlock(id)}
     <section class="buyer-proof" id="situations"><h2>See related work.</h2><div class="s-proof-pocket">${proof}</div></section>
     <section class="buyer-more buyer-decisions" id="questions"><h2>A closer look.</h2><div>
@@ -92,6 +95,7 @@ export function refreshedRoutes({page,button,arrow,down,cards,quote}){
     ${id==='launch'?`<p>Need a new business site? ${button('Website design and development','/websites')}</p>`:''}
     </div></section>
     ${id==='ai'?routineBlock('#enquiry',arrow):feedback('Let’s start with what you need.','#enquiry',b.action)}
+    ${siteLinks(id,arrow)}
    </article>
   `,true)
  });
