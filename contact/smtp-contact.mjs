@@ -10,7 +10,7 @@ const digest=value=>createHash('sha256').update(value).digest('base64url');
 const minute=60_000, retryWindow=10*minute;
 
 // Per-instance secondary controls. A distributed edge rate limit is also required before enabling public delivery.
-export function smtpHandler(env, {make=makeTransport,now=Date.now,defer=waitUntil,deadline=getDeadline,log=console.info}={}) {
+export function smtpHandler(env, {make=makeTransport,now=Date.now,defer=waitUntil,deadline=getDeadline,log=console.info,preview=false}={}) {
   const config=smtpConfig(env), enabled=verifiedSMTP(env);
   const cc=safeEmail(env.CONTACT_CC)&&config&&env.CONTACT_CC.toLowerCase()!==config.recipient.toLowerCase()?env.CONTACT_CC:null;
   const copyLog=status=>{try{log('portfolio_contact_cc '+status);}catch{}};
@@ -19,7 +19,7 @@ export function smtpHandler(env, {make=makeTransport,now=Date.now,defer=waitUnti
     if(request.method!=='POST') return reply(405,{ok:false,error:'Use the enquiry form to send a message.'},{allow:'POST'});
     if(!config || (!enabled && !matches(request.headers.get('x-contact-smoke'),env.CONTACT_SMOKE_TOKEN))) return unavailable();
     const {host,port,user,pass,recipient,origin}=config;
-    return createContact({expectedOrigin:origin,submit:async ({id,name,email,topic,message})=>{
+    return createContact({expectedOrigin:origin,preview,submit:async ({id,name,email,topic,message})=>{
       const timestamp=now();
       for(const [key,row] of recent) if(row.exp<=timestamp) recent.delete(key);
       for(const [key,row] of budget) if(row.exp<=timestamp) budget.delete(key);

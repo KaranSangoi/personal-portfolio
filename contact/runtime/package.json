@@ -1,1 +1,1 @@
-{"name":"portfolio-contact-runtime","version":"1.0.0","private":true,"dependencies":{"@vercel/functions":"4.0.7","nodemailer":"11.1.0"}}
+{"name":"portfolio-contact-runtime","version":"1.0.0","private":true,"dependencies":{"@vercel/functions":"4.0.7","nodemailer":"11.1.0","botid":"1.5.17","esbuild":"0.28.2"}}

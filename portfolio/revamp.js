@@ -79,7 +79,8 @@
   const fields = ['name','email','topic','message','website'];
   const topic=form.hasAttribute('data-fixed-topic')?form.elements.topic.value:new URLSearchParams(location.search).get('project');
   if (choices.has(topic)) form.elements.topic.value = topic;
-  const isPreview = location.hostname.endsWith('.chatgpt.site');
+  const sitesPreview = location.hostname.endsWith('.chatgpt.site');
+  const isPreview = sitesPreview || form.hasAttribute('data-synthetic-preview');
   let lastBody='', requestKey='';
   if (isPreview) {
     const note = document.createElement('p');
@@ -88,7 +89,7 @@
     const inbox=document.createElement('a');
     inbox.href='/preview-inbox';
     inbox.textContent='View test inbox';
-    note.append(inbox);
+    if(sitesPreview) note.append(inbox);
     const sub=document.querySelector('.v3-contact-sub');
     if(sub) sub.textContent='Use sample details to test the form. No meeting or account needed.';
     form.before(note);
@@ -133,6 +134,8 @@
         form.reset();
         if (choices.has(topic)) form.elements.topic.value=topic;
         show('success',result.delivery==='preview'?'Test enquiry recorded in the private preview. No email was sent.':'Thanks. Your enquiry was sent.',true);
+      } else if (result?.code === 'verification_failed' || result?.code === 'verification_unavailable') {
+        show('error','Couldn’t verify your browser. Your message is still here. Please try again or use the email link below.',true);
       } else if (response.status === 429) {
         show('error','Too many attempts. Please wait a little and try again. Your message is still here.',true);
       } else if (response.status === 400 || response.status === 422) {

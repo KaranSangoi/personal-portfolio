@@ -11,7 +11,8 @@ const fields={
 const options=[['ai','AI integration'],['ads','Google or Meta Ads'],['launch','App or software launch'],['web','Business website'],['other','Something else']];
 const contactEmail='hello@imkaransangoi.com';
 const deliveryIsVerified=verifiedSMTP(process.env);
-const directDelivery=process.env.SITES_PRIVATE_PREVIEW==='1'||deliveryIsVerified;
+const syntheticPreview=process.env.VERCEL_ENV==='preview';
+const directDelivery=syntheticPreview||process.env.SITES_PRIVATE_PREVIEW==='1'||deliveryIsVerified;
 const escape=text=>String(text).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 export { directDelivery };
 export function enquiryForm({mode='other',compact=false,arrow='',label='Send message'}={}){
@@ -19,7 +20,7 @@ export function enquiryForm({mode='other',compact=false,arrow='',label='Send mes
  const section=compact?'hero-enquiry':'lab r-form v3-form';
  return `<section class="${section}" ${compact?'id="enquiry" aria-labelledby="enquiry-title"':'aria-label="Send a message"'}>
   ${compact?`<h2 id="enquiry-title">${mode==='agency'?'Tell me about the client':'Tell me what you need'}</h2>`:''}
-  <form ${compact?'':'id="contact-form"'} ${directDelivery?'data-enquiry action="/api/contact" method="post" data-endpoint="/api/contact"':'data-email-draft'} ${compact?'data-fixed-topic':''}>
+  <form ${compact?'':'id="contact-form"'} ${directDelivery?'data-enquiry action="/api/contact" method="post" data-endpoint="/api/contact"':'data-email-draft'} ${compact?'data-fixed-topic':''} ${syntheticPreview?'data-synthetic-preview':''}>
    <div class="v3-form-grid"><label>Your name<input name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Name"></label>
    <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email"></label></div>
    ${compact?`<input type="hidden" name="topic" value="${topic}">`:`<label>What do you need help with?<select name="topic" required><option value="" selected>Select one</option>${options.map(([value,name])=>`<option value="${value}">${name}</option>`).join('')}</select></label>`}

@@ -38,6 +38,7 @@ for(const page of [...pages,'/404']){
 }
 new Script(read('static/ui.js'));
 new Script(read('static/revamp.js'));
+new Script(read('static/contact-bot.js'));
 new Script(read('static/life.js'));
 new Script(read('static/workflow.js'));
 assert(read('index.html').includes('class="revamp kinetic"'));

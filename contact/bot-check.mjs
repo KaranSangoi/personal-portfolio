@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {smtpHandler} from './smtp-contact.mjs';
+import {protectContact} from './bot-protected-contact.mjs';
+const origin='https://portfolio.test', recipient='contact@example.com';
+const fixture={name:'Synthetic reviewer',email:'test@example.com',topic:'ai',message:'Synthetic enquiry. Nothing should leave this test.',website:''};
+const env={CONTACT_ALLOWED_ORIGIN:origin,CONTACT_SMTP_HOST:'mail.example.com',CONTACT_SMTP_USER:'sender@example.com',CONTACT_SMTP_PASSWORD:'synthetic-password',CONTACT_SMTP_PORT:'465',CONTACT_TO:recipient,CONTACT_DELIVERY_VERIFIED:'1'};
+const mails=[]; let verdict={isBot:true}, calls=0, fail=false;
+const handler=protectContact(smtpHandler(env,{make:()=>({async sendMail(mail){mails.push(mail);return {accepted:[recipient]}},close(){}})}),async opts=>{assert.equal(opts.advancedOptions.checkLevel,'basic');calls++;if(fail)throw new Error('synthetic failure');return verdict;});
+const req=(body=fixture,id=randomUUID())=>new Request(origin+'/api/contact',{method:'POST',headers:{origin,'sec-fetch-site':'same-origin','content-type':'application/json','idempotency-key':id},body:JSON.stringify(body)});
+assert.equal((await handler(req())).status,403);assert.equal(mails.length,0);
+verdict={};assert.equal((await handler(req())).status,403);assert.equal(mails.length,0);
+fail=true;assert.equal((await handler(req())).status,503);assert.equal(mails.length,0);fail=false;
+verdict={isBot:false};assert.equal((await handler(req({...fixture,website:'bot trap'}))).status,400);assert.equal(mails.length,0);
+const id=randomUUID();assert.deepEqual((await Promise.all([handler(req(fixture,id)),handler(req(fixture,id))])).map(r=>r.status),[201,201]);assert.equal(mails.length,1);assert.equal(mails[0].replyTo.address,fixture.email);assert.match(mails[0].text,new RegExp(id));
+const prior=calls;assert.equal((await handler(new Request(origin+'/api/contact'))).status,405);assert.equal(calls,prior);
+const elements=Object.fromEntries(Object.entries(fixture).map(([name,value])=>[name,{value}]));
+const submit={disabled:false}, status={dataset:{},textContent:'',focus(){}};
+let listener, resetCount=0;
+const form={elements,dataset:{endpoint:'/api/contact'},parentElement:{querySelector:()=>status},querySelector:()=>submit,
+hasAttribute:name=>name==='data-fixed-topic',reportValidity:()=>true,addEventListener:(name,callback)=>{listener=callback;},setAttribute(){},removeAttribute(){},reset(){resetCount++;for(const value of Object.values(elements))value.value='';}};
+const posted=[];
+runInNewContext(readFileSync('portfolio/revamp.js','utf8'),{document:{querySelectorAll:s=>s==='form[data-enquiry]'?[form]:[]},location:{hostname:'portfolio.test',search:''},URLSearchParams,crypto:{randomUUID},AbortController,setTimeout,clearTimeout,fetch:async(url,opts)=>{posted.push(opts.headers['Idempotency-Key']);return handler(req(JSON.parse(opts.body),opts.headers['Idempotency-Key']));}});
+verdict={isBot:true};await listener({preventDefault(){}});assert.equal(resetCount,0);assert.equal(elements.message.value,fixture.message);assert.equal(submit.disabled,false);assert.match(status.textContent,/still here/);
+verdict={isBot:false};await listener({preventDefault(){}});assert.equal(posted[0],posted[1]);assert.equal(resetCount,1);assert.equal(status.dataset.state,'success');assert.equal(mails.length,2);
+console.log('Synthetic route+actual form script: 403, malformed verdict, 503, honeypot, retry/idempotency, fixed Reply-To, non-POST, text preservation and valid success passed. No real email.');
+
+const {previewContact}=await import('./preview-contact.mjs');
+const sinks=[];const previewHost='private-test.vercel.app';
+const pv=protectContact(previewContact(previewHost,{onSink:m=>sinks.push(m)}),async()=>({isBot:false}));
+const pvReq=(body=fixture)=>new Request('https://'+previewHost+'/api/contact',{method:'POST',headers:{origin:'https://'+previewHost,'sec-fetch-site':'same-origin','content-type':'application/json'},body:JSON.stringify(body)});
+assert.equal((await pv(pvReq({...fixture,email:'not-a-test@real-domain.com'}))).status,400);assert.equal(sinks.length,0);
+const pvResult=await pv(pvReq());assert.equal(pvResult.status,201);assert.equal((await pvResult.json()).delivery,'preview');assert.equal(sinks.length,1);
+assert.deepEqual(sinks[0].envelope.to,['preview@example.com']);
+assert.equal((await previewContact(undefined)(pvReq())).status,503);
+console.log('Hosted preview isolation passed: non-sample email rejected; preview response, synthetic sink only, invalid host fail-closed.');
